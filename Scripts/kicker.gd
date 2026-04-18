@@ -45,7 +45,7 @@ func _input(event: InputEvent) -> void:
 		if placing:
 			placing = false
 			main.dudes.back().move_to(get_global_mouse_position())
-			await get_tree().create_timer(0.3).timeout
+			await main.dudes.back().moved
 			pass_ball()
 			await get_tree().create_timer(0.5).timeout
 			enable_kick()

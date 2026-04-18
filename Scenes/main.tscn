@@ -70,6 +70,7 @@ script = ExtResource("7_6bp64")
 metadata/_custom_type_script = "uid://b0fr17vp8abvx"
 
 [node name="Bg" type="ColorRect" parent="." unique_id=1016406022]
+visible = false
 offset_left = -275.0
 offset_top = -207.0
 offset_right = 2199.0
