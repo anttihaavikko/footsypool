@@ -66,6 +66,6 @@ func get_hit(from: Vector2, dir: Vector2) -> Dictionary:
 		result.set("hit", result.position.move_toward(from, 10))
 		result.set("goal", result.has("collider") and result.collider.name == "Goal")
 		result.set("catcher", null)
-		if result.collider is Catcher and bounces > 0:
+		if result.collider is Catcher and (bounces > 0 or not result.collider.dude.player):
 			result.set("catcher", result.collider.dude)
 	return result

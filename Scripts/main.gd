@@ -15,7 +15,7 @@ func add_dude(player: bool, pos: Vector2):
 	var dude := dude_prefab.instantiate() as Dude
 	dudes.push_back(dude)
 	add_child(dude)
-	dude.position = Vector2(0, 300) if player else Vector2(0, -1300)
+	dude.position = Vector2(0, 300) if player else Vector2(0, -1000)
 	dude.move_to(pos)
 	dude.player = player
 	if not player: dude.modulate = Color.html("#FF7E6B")

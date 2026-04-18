@@ -397,6 +397,7 @@ metadata/_custom_type_script = "uid://cahkyqjkmgnwc"
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1822279040]
 libraries/ = SubResource("AnimationLibrary_m3f3w")
 autoplay = &"idle"
+blend_times = [&"run", &"idle", 0.3, &"run", &"run", 0.2]
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1868425134 node_paths=PackedStringArray("dude")]
 script = ExtResource("4_7cx2x")
