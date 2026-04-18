@@ -17,7 +17,9 @@ var touched := false
 signal moved
 
 func _ready() -> void:
-	hairs.pick_random().show()
+	var h := hairs.pick_random() as Sprite2D
+	h.show()
+	h.flip_h = randf() < 0.5
 
 func get_anim_speed() -> float:
 	return randf_range(0.9, 1.1)

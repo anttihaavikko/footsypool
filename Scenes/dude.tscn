@@ -13,6 +13,15 @@
 [ext_resource type="Script" uid="uid://cahkyqjkmgnwc" path="res://_Starter/Scripts/visible_node.gd" id="9_i4xq5"]
 [ext_resource type="Shader" uid="uid://7gwbqnj5dg4s" path="res://_Starter/Shaders/wavy.gdshader" id="9_m3f3w"]
 [ext_resource type="Texture2D" uid="uid://4w0agfrsmsyh" path="res://Sprites/hair2.png" id="12_ub2tl"]
+[ext_resource type="Texture2D" uid="uid://i45jd31m1yrl" path="res://Sprites/hair3.png" id="13_kxkj1"]
+[ext_resource type="Texture2D" uid="uid://coe2sxdjaspvp" path="res://Sprites/hair4.png" id="14_kek35"]
+[ext_resource type="Texture2D" uid="uid://bkoko0l7rs7ej" path="res://Sprites/hair5.png" id="15_6hqwx"]
+[ext_resource type="Texture2D" uid="uid://crqwtmr1bs3ar" path="res://Sprites/hair6.png" id="16_fgw7f"]
+[ext_resource type="Texture2D" uid="uid://dpod0n5byluhv" path="res://Sprites/hair7.png" id="17_ix1ld"]
+
+[sub_resource type="Curve" id="Curve_ix1ld"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.92288554, 1), -0.023998557, -0.023998557, 0, 0, Vector2(1, 0.69243765), -16.779707, 0.0, 0, 0]
+point_count = 3
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_rjfuf"]
 shader = ExtResource("9_m3f3w")
@@ -1014,7 +1023,7 @@ number = NodePath("Body/Torso/Spot Wrap/Number")
 enemy_colors = Array[Color]([Color(1, 0.6509804, 0.61960787, 1), Color(0.54901963, 0.36862746, 0.34509805, 1)])
 sprite = NodePath("Body/Torso")
 brow = NodePath("Body/Torso/Face/Brow")
-hairs = [NodePath("Body/Torso/Hair1"), NodePath("Body/Torso/Hair2")]
+hairs = [NodePath("Body/Torso/Hair1"), NodePath("Body/Torso/Hair2"), NodePath("Body/Torso/Hair3"), NodePath("Body/Torso/Hair4"), NodePath("Body/Torso/Hair5"), NodePath("Body/Torso/Hair6"), NodePath("Body/Torso/Hair7")]
 catch_ring = NodePath("Ring")
 
 [node name="Shadow" type="Sprite2D" parent="." unique_id=1347818289]
@@ -1035,8 +1044,9 @@ rotation = 0.065639265
 [node name="Leg Right" type="Line2D" parent="Body" unique_id=1526076831 node_paths=PackedStringArray("target")]
 self_modulate = Color(0, 0, 0, 1)
 position = Vector2(19.567562, -17.268852)
-points = PackedVector2Array(0, 0, 6.860285, 13.339283, 4.827368, 28.200886)
+points = PackedVector2Array(0, 0, 12.514885, 8.269078, 12.432438, 23.268852)
 width = 7.0
+width_curve = SubResource("Curve_ix1ld")
 default_color = Color(0, 0, 0, 1)
 joint_mode = 2
 begin_cap_mode = 2
@@ -1050,8 +1060,9 @@ metadata/_custom_type_script = "uid://d21tebxx08yd3"
 [node name="Leg Left" type="Line2D" parent="Body" unique_id=2121099654 node_paths=PackedStringArray("target")]
 self_modulate = Color(0, 0, 0, 1)
 position = Vector2(-16.432438, -17.268852)
-points = PackedVector2Array(0, 0, -13.275597, 6.982731, -28.563538, 15.023918)
+points = PackedVector2Array(0, 0, -12.489309, 8.307656, -13.567562, 23.268852)
 width = 7.0
+width_curve = SubResource("Curve_ix1ld")
 default_color = Color(0, 0, 0, 1)
 joint_mode = 2
 begin_cap_mode = 2
@@ -1064,8 +1075,9 @@ metadata/_custom_type_script = "uid://d21tebxx08yd3"
 [node name="Arm Left" type="Line2D" parent="Body" unique_id=1196108261 node_paths=PackedStringArray("target")]
 self_modulate = Color(0, 0, 0, 1)
 position = Vector2(-22, -27.17167)
-points = PackedVector2Array(0, 0, -13.361872, -6.816181, -28.102072, -4.0365486)
+points = PackedVector2Array(0, 0, -14.800289, 2.439558, -23, 15)
 width = 7.0
+width_curve = SubResource("Curve_ix1ld")
 default_color = Color(0, 0, 0, 1)
 joint_mode = 2
 begin_cap_mode = 2
@@ -1085,8 +1097,9 @@ metadata/_custom_type_script = "uid://cahkyqjkmgnwc"
 [node name="Arm Right" type="Line2D" parent="Body" unique_id=905457294 node_paths=PackedStringArray("target")]
 self_modulate = Color(0, 0, 0, 1)
 position = Vector2(22, -28.171669)
-points = PackedVector2Array(0, 0, 14.0987015, 5.121193, 13.631432, 20.113914)
+points = PackedVector2Array(0, 0, 14.850327, 2.1137314, 24, 14)
 width = 7.0
+width_curve = SubResource("Curve_ix1ld")
 default_color = Color(0, 0, 0, 1)
 joint_mode = 2
 begin_cap_mode = 2
@@ -1157,6 +1170,46 @@ material = SubResource("ShaderMaterial_ub2tl")
 position = Vector2(6.7281394e-06, -164.55104)
 scale = Vector2(0.82478285, 0.82478285)
 texture = ExtResource("12_ub2tl")
+
+[node name="Hair3" type="Sprite2D" parent="Body/Torso" unique_id=1205466087]
+visible = false
+self_modulate = Color(1, 0.6509804, 0.61960787, 1)
+material = SubResource("ShaderMaterial_ub2tl")
+position = Vector2(5.1308904, -164.55104)
+scale = Vector2(0.9662936, 0.9662936)
+texture = ExtResource("13_kxkj1")
+
+[node name="Hair4" type="Sprite2D" parent="Body/Torso" unique_id=1261248580]
+visible = false
+self_modulate = Color(1, 0.6509804, 0.61960787, 1)
+material = SubResource("ShaderMaterial_ub2tl")
+position = Vector2(6.67572e-06, -210.72899)
+scale = Vector2(0.82478285, 0.82478285)
+texture = ExtResource("14_kek35")
+
+[node name="Hair5" type="Sprite2D" parent="Body/Torso" unique_id=1220867558]
+visible = false
+self_modulate = Color(1, 0.6509804, 0.61960787, 1)
+material = SubResource("ShaderMaterial_ub2tl")
+position = Vector2(6.728139e-06, -174.8128)
+scale = Vector2(0.82478285, 0.82478285)
+texture = ExtResource("15_6hqwx")
+
+[node name="Hair6" type="Sprite2D" parent="Body/Torso" unique_id=443636466]
+visible = false
+self_modulate = Color(1, 0.6509804, 0.61960787, 1)
+material = SubResource("ShaderMaterial_ub2tl")
+position = Vector2(6.7281403e-06, -200.46722)
+scale = Vector2(0.82478285, 0.82478285)
+texture = ExtResource("16_fgw7f")
+
+[node name="Hair7" type="Sprite2D" parent="Body/Torso" unique_id=1532053751]
+visible = false
+self_modulate = Color(1, 0.6509804, 0.61960787, 1)
+material = SubResource("ShaderMaterial_ub2tl")
+position = Vector2(6.7281394e-06, -123.50395)
+scale = Vector2(0.98832667, 0.98832667)
+texture = ExtResource("17_ix1ld")
 
 [node name="RL" type="Node2D" parent="." unique_id=2113312213]
 position = Vector2(32, 0)
