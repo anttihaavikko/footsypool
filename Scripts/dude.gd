@@ -9,6 +9,7 @@ class_name Dude extends Node2D
 @export var sprite: Sprite2D
 @export var brow: Control
 @export var hairs: Array[Sprite2D]
+@export var catch_ring: Sprite2D
 
 var score := 1
 var touched := false
@@ -38,6 +39,7 @@ func make_enemy():
 	sprite.self_modulate = enemy_colors[0]
 	brow.show()
 	for h in hairs: h.self_modulate = enemy_colors[1]
+	catch_ring.self_modulate = enemy_colors[0]
 
 func set_number(num: int):
 	score = num

@@ -13,6 +13,7 @@ var placing := false
 var current: Dude
 var kicking := false
 var line_len := 0.0
+var catcher: Dude
 
 func get_dir() -> Vector2:
 	return (line.get_global_mouse_position() - ball.global_position).normalized()
@@ -21,6 +22,8 @@ func _process(_delta: float) -> void:
 	bounces = 0
 	line_len = 0
 	line.clear_points()
+
+	if catcher: catcher.catch_ring.hide()
 
 	var mp := line.get_global_mouse_position()
 	cursor_ring.visible = placing and is_inside(mp)
@@ -45,6 +48,9 @@ func add_bounce(from: Vector2, dir: Vector2):
 		bounces += 1
 		if not result.goal and not result.catcher and line_len < 1000:
 			add_bounce(result.hit, reflect(dir, result.normal))
+		if result.catcher:
+			catcher = result.catcher
+			catcher.catch_ring.show()
 
 func reflect(dir: Vector2, normal: Vector2) -> Vector2:
 	return dir - 2 * dir.dot(normal) * normal

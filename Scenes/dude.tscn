@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cwqttq0gfp7r8" path="res://Scripts/dude.gd" id="1_3qfnf"]
 [ext_resource type="Texture2D" uid="uid://cijvrkcbnjaal" path="res://_Starter/Sprites/circle.png" id="1_smxbw"]
+[ext_resource type="Texture2D" uid="uid://djehu5xecwaj" path="res://Sprites/dashed_ring.png" id="3_rjfuf"]
 [ext_resource type="Script" uid="uid://b2krsg1pv25ww" path="res://Scripts/catcher.gd" id="4_7cx2x"]
 [ext_resource type="PackedScene" uid="uid://dxxgw2udie8rg" path="res://_Starter/Scenes/face.tscn" id="5_ee6w5"]
 [ext_resource type="Texture2D" uid="uid://bh1de0fo3xhfk" path="res://Sprites/dude_torso.png" id="5_egexo"]
@@ -994,7 +995,7 @@ _data = {
 [sub_resource type="CircleShape2D" id="CircleShape2D_ee6w5"]
 radius = 33.01515
 
-[node name="Dude" type="Node2D" unique_id=470400149 node_paths=PackedStringArray("body", "anim", "spot", "number", "sprite", "brow", "hairs")]
+[node name="Dude" type="Node2D" unique_id=470400149 node_paths=PackedStringArray("body", "anim", "spot", "number", "sprite", "brow", "hairs", "catch_ring")]
 self_modulate = Color(1, 0.49411765, 0.41960785, 1)
 script = ExtResource("1_3qfnf")
 body = NodePath("StaticBody2D")
@@ -1005,12 +1006,18 @@ enemy_colors = Array[Color]([Color(1, 0.6509804, 0.61960787, 1), Color(0.5490196
 sprite = NodePath("Body/Torso")
 brow = NodePath("Body/Torso/Face/Brow")
 hairs = [NodePath("Body/Torso/Hair")]
+catch_ring = NodePath("Ring")
 
 [node name="Shadow" type="Sprite2D" parent="." unique_id=1347818289]
 self_modulate = Color(0, 0, 0, 0.3254902)
 position = Vector2(0.5, -0.5000002)
 scale = Vector2(0.142, -0.034)
 texture = ExtResource("1_smxbw")
+
+[node name="Ring" type="Sprite2D" parent="." unique_id=1963438287]
+visible = false
+scale = Vector2(1.1220118, 1.1220118)
+texture = ExtResource("3_rjfuf")
 
 [node name="Body" type="Node2D" parent="." unique_id=1997798043]
 position = Vector2(0, -6)

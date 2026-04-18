@@ -52,7 +52,7 @@ func get_closest(pos: Vector2, include_enemies: bool) -> Dude:
 func next_level():
 	total_score += score
 	score_label.text = "%s " % [Utils.as_score(total_score)]
-	Effects.singleton.pop("[wave][font_size=60]+%s[/font_size][/wave]" % [Utils.as_score(score)], ball.global_position + Vector2.DOWN * 50)
+	Effects.singleton.pop("[wave][font_size=60]+%s[/font_size][/wave]" % [Utils.as_score(score)], ball.global_position + Vector2.DOWN * 60)
 	shown_score = 0
 	score = 0
 	level += 1
