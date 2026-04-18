@@ -16,7 +16,7 @@ func bounce(dir: Vector2):
 	if result.has("position"):
 		var caught: bool = result.catcher and (bounces > 1 or not result.catcher.player)
 		var pos: Vector2 = result.catcher.global_position if caught else result.hit
-		var duration := pos.distance_to(global_position) * 0.0005 / (maxi(bounces, 5) * 0.2)
+		var duration := pos.distance_to(global_position) * 0.0005 / (maxi(bounces, 4) * 0.15)
 		if result.catcher and not caught and not result.catcher.touched:
 			main.add_score(roundi(pow(result.catcher.score, 2) * 10), pos)
 			result.catcher.kick_after(dir.x > 0, duration * 0.8)

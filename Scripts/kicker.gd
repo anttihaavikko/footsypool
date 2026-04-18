@@ -56,6 +56,8 @@ func reflect(dir: Vector2, normal: Vector2) -> Vector2:
 	return dir - 2 * dir.dot(normal) * normal
 
 func pass_ball(include_enemies: bool):
+	# if current:
+	# 	current.kick(false)
 	current = main.get_closest(ball.global_position, include_enemies)
 	current.toggle_collision(false)
 	get_tree().create_tween().tween_property(ball, "position", current.global_position, 0.3).set_trans(Tween.TRANS_BOUNCE)

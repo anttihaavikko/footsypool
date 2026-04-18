@@ -60,7 +60,7 @@ func kick_after(left: bool, delay: float):
 	kick(left)
 
 func hop():
-	anim.speed_scale = 2 * get_anim_speed()
+	anim.speed_scale = 1.5 * get_anim_speed()
 	anim.play("hop")
 	await anim.animation_finished
 	reset()
