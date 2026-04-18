@@ -2,6 +2,7 @@ class_name Ball extends Node2D
 
 @export var kicker: Kicker
 @export var main: Main
+@export var sprite: Node2D
 
 var bounces := 0
 
@@ -19,6 +20,7 @@ func bounce(dir: Vector2):
 		if kicker.is_inside(spot):
 			main.spots.push_back(spot)
 		get_tree().create_tween().tween_property(self, "position", pos, 0.3).set_trans(Tween.TRANS_QUAD)
+		get_tree().create_tween().tween_property(sprite, "rotation_degrees", randf_range(0, 360), 0.3).set_trans(Tween.TRANS_BOUNCE)
 		await get_tree().create_timer(0.3).timeout
 		if caught:
 			if result.catcher.player:

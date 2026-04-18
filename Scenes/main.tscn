@@ -142,11 +142,12 @@ kicker = NodePath("../Kicker")
 dude_prefab = ExtResource("2_21xkr")
 ball = NodePath("../Ball")
 
-[node name="Ball" type="Node2D" parent="." unique_id=5689709 node_paths=PackedStringArray("kicker", "main")]
+[node name="Ball" type="Node2D" parent="." unique_id=5689709 node_paths=PackedStringArray("kicker", "main", "sprite")]
 position = Vector2(966, 935)
 script = ExtResource("3_jjvhh")
 kicker = NodePath("../Kicker")
 main = NodePath("../Main")
+sprite = NodePath("Ball")
 
 [node name="Shadow" type="Sprite2D" parent="Ball" unique_id=479112936]
 self_modulate = Color(0, 0, 0, 0.3254902)

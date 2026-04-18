@@ -357,7 +357,7 @@ rotation = 0.065639265
 [node name="Leg Right" type="Line2D" parent="Body" unique_id=1526076831 node_paths=PackedStringArray("target")]
 self_modulate = Color(0, 0, 0, 1)
 position = Vector2(19.567562, -17.268852)
-points = PackedVector2Array(0, 0, 14.497707, 3.849226, 12.432438, 18.70637)
+points = PackedVector2Array(0, 0, 12.514885, 8.269078, 12.432438, 23.268852)
 width = 7.0
 default_color = Color(0, 0, 0, 1)
 joint_mode = 2
@@ -372,7 +372,7 @@ metadata/_custom_type_script = "uid://d21tebxx08yd3"
 [node name="Leg Left" type="Line2D" parent="Body" unique_id=2121099654 node_paths=PackedStringArray("target")]
 self_modulate = Color(0, 0, 0, 1)
 position = Vector2(-16.432438, -17.268852)
-points = PackedVector2Array(0, 0, -14.527016, 3.7370853, -13.567562, 18.70637)
+points = PackedVector2Array(0, 0, -12.489307, 8.307657, -13.567562, 23.268852)
 width = 7.0
 default_color = Color(0, 0, 0, 1)
 joint_mode = 2
@@ -386,7 +386,7 @@ metadata/_custom_type_script = "uid://d21tebxx08yd3"
 [node name="Arm Left" type="Line2D" parent="Body" unique_id=1196108261 node_paths=PackedStringArray("target")]
 self_modulate = Color(0, 0, 0, 1)
 position = Vector2(-22, -27.17167)
-points = PackedVector2Array(0, 0, -14.477028, 3.9262772, -17.28315, 18.66146)
+points = PackedVector2Array(0, 0, -14.800289, 2.4395561, -23, 15)
 width = 7.0
 default_color = Color(0, 0, 0, 1)
 joint_mode = 2
@@ -407,7 +407,7 @@ metadata/_custom_type_script = "uid://cahkyqjkmgnwc"
 [node name="Arm Right" type="Line2D" parent="Body" unique_id=905457294 node_paths=PackedStringArray("target")]
 self_modulate = Color(0, 0, 0, 1)
 position = Vector2(22, -28.171669)
-points = PackedVector2Array(0, 0, 14.748161, 2.7371006, 20.567978, 16.562067)
+points = PackedVector2Array(0, 0, 14.850327, 2.1137276, 24, 14)
 width = 7.0
 default_color = Color(0, 0, 0, 1)
 joint_mode = 2
