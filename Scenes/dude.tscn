@@ -2,31 +2,241 @@
 
 [ext_resource type="Script" uid="uid://cwqttq0gfp7r8" path="res://Scripts/dude.gd" id="1_3qfnf"]
 [ext_resource type="Texture2D" uid="uid://cijvrkcbnjaal" path="res://_Starter/Sprites/circle.png" id="1_smxbw"]
-[ext_resource type="Texture2D" uid="uid://cgqqol0dn6hl4" path="res://Sprites/dude.png" id="2_3qfnf"]
 [ext_resource type="Script" uid="uid://b2krsg1pv25ww" path="res://Scripts/catcher.gd" id="4_7cx2x"]
+[ext_resource type="PackedScene" uid="uid://dxxgw2udie8rg" path="res://_Starter/Scenes/face.tscn" id="5_ee6w5"]
+[ext_resource type="Texture2D" uid="uid://bh1de0fo3xhfk" path="res://Sprites/dude_torso.png" id="5_egexo"]
+[ext_resource type="Script" uid="uid://d21tebxx08yd3" path="res://_Starter/Scripts/limb_live.gd" id="8_o66bj"]
+[ext_resource type="Script" uid="uid://cahkyqjkmgnwc" path="res://_Starter/Scripts/visible_node.gd" id="9_i4xq5"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_kry3j"]
-radius = 157.1571
+[sub_resource type="Animation" id="Animation_m3f3w"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -6)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Body/Arm Left/Target:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-23, 15)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Body/Arm Right/Target:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(24, 14)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Body/Torso/Face:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-2.9120953, -44.798508)]
+}
+
+[sub_resource type="Animation" id="Animation_1e1ve"]
+resource_name = "idle"
+length = 0.53333336
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.21666667, 0.53333336),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -6), Vector2(0, -1.22), Vector2(0, -6)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Body/Arm Left/Target:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.21716383, 0.53333336),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-23, 15), Vector2(-17.02, 18.83), Vector2(-23, 15)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Body/Arm Right/Target:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.21716383, 0.53333336),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(24, 14), Vector2(20.41, 16.68), Vector2(24, 14)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Body/Torso/Face:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.21716383, 0.53333336),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-2.9120953, -44.798508), Vector2(-2.912, -30.236), Vector2(-2.9120953, -44.798508)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_m3f3w"]
+_data = {
+&"RESET": SubResource("Animation_m3f3w"),
+&"idle": SubResource("Animation_1e1ve")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ee6w5"]
+radius = 33.01515
 
 [node name="Dude" type="Node2D" unique_id=470400149 node_paths=PackedStringArray("body")]
 self_modulate = Color(1, 0.49411765, 0.41960785, 1)
-scale = Vector2(0.23611917, 0.23611917)
 script = ExtResource("1_3qfnf")
 body = NodePath("StaticBody2D")
 
 [node name="Shadow" type="Sprite2D" parent="." unique_id=1347818289]
 self_modulate = Color(0, 0, 0, 0.3254902)
-position = Vector2(0, 5.5384455)
-scale = Vector2(0.5568012, -0.22154665)
+position = Vector2(0.5, -0.5000002)
+scale = Vector2(0.142, -0.034)
 texture = ExtResource("1_smxbw")
 
-[node name="Torso" type="Sprite2D" parent="." unique_id=1643598325]
-position = Vector2(5.5386324, -249.23846)
-texture = ExtResource("2_3qfnf")
+[node name="Body" type="Node2D" parent="." unique_id=1997798043]
+position = Vector2(0, -6)
 
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=51541139 node_paths=PackedStringArray("dude")]
+[node name="Leg Right" type="Line2D" parent="Body" unique_id=1526076831 node_paths=PackedStringArray("target")]
+self_modulate = Color(0, 0, 0, 1)
+position = Vector2(19.567562, -17.268852)
+points = PackedVector2Array(0, 0, 13.2040825, 7.1170416, 12.432438, 22.097181)
+width = 7.0
+default_color = Color(0, 0, 0, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+script = ExtResource("8_o66bj")
+target = NodePath("../../RL")
+length = 15.0
+flip = true
+metadata/_custom_type_script = "uid://d21tebxx08yd3"
+
+[node name="Leg Left" type="Line2D" parent="Body" unique_id=2121099654 node_paths=PackedStringArray("target")]
+self_modulate = Color(0, 0, 0, 1)
+position = Vector2(-16.432438, -17.268852)
+points = PackedVector2Array(0, 0, -13.704624, 6.097807, -13.567562, 21.097181)
+width = 7.0
+default_color = Color(0, 0, 0, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+script = ExtResource("8_o66bj")
+target = NodePath("../../LL")
+length = 15.0
+metadata/_custom_type_script = "uid://d21tebxx08yd3"
+
+[node name="Arm Left" type="Line2D" parent="Body" unique_id=1196108261 node_paths=PackedStringArray("target")]
+self_modulate = Color(0, 0, 0, 1)
+position = Vector2(-22, -27.17167)
+points = PackedVector2Array(0, 0, -14.782612, 2.544487, -21.531883, 15.940283)
+width = 7.0
+default_color = Color(0, 0, 0, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+script = ExtResource("8_o66bj")
+target = NodePath("Target")
+length = 15.0
+metadata/_custom_type_script = "uid://d21tebxx08yd3"
+
+[node name="Target" type="Node2D" parent="Body/Arm Left" unique_id=1698353456]
+position = Vector2(-23, 15)
+script = ExtResource("9_i4xq5")
+size = 5
+show_label = false
+metadata/_custom_type_script = "uid://cahkyqjkmgnwc"
+
+[node name="Arm Right" type="Line2D" parent="Body" unique_id=905457294 node_paths=PackedStringArray("target")]
+self_modulate = Color(0, 0, 0, 1)
+position = Vector2(22, -28.171669)
+points = PackedVector2Array(0, 0, 14.845757, 2.1455803, 23.118637, 14.657953)
+width = 7.0
+default_color = Color(0, 0, 0, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+script = ExtResource("8_o66bj")
+target = NodePath("Target")
+length = 15.0
+flip = true
+metadata/_custom_type_script = "uid://d21tebxx08yd3"
+
+[node name="Target" type="Node2D" parent="Body/Arm Right" unique_id=514181093]
+position = Vector2(24, 14)
+script = ExtResource("9_i4xq5")
+size = 5
+show_label = false
+metadata/_custom_type_script = "uid://cahkyqjkmgnwc"
+
+[node name="Torso" type="Sprite2D" parent="Body" unique_id=1294082007]
+position = Vector2(0.5675621, -35.268852)
+scale = Vector2(0.19489817, 0.19489817)
+texture = ExtResource("5_egexo")
+
+[node name="Face" parent="Body/Torso" unique_id=1240513132 instance=ExtResource("5_ee6w5")]
+position = Vector2(-2.9120953, -44.798508)
+scale = Vector2(3.5487604, 3.5487604)
+
+[node name="RL" type="Node2D" parent="." unique_id=2113312213]
+position = Vector2(32, 0)
+script = ExtResource("9_i4xq5")
+size = 5
+show_label = false
+metadata/_custom_type_script = "uid://cahkyqjkmgnwc"
+
+[node name="LL" type="Node2D" parent="." unique_id=632476493]
+position = Vector2(-30, -1)
+script = ExtResource("9_i4xq5")
+size = 5
+show_label = false
+metadata/_custom_type_script = "uid://cahkyqjkmgnwc"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1822279040]
+libraries/ = SubResource("AnimationLibrary_m3f3w")
+autoplay = &"idle"
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1868425134 node_paths=PackedStringArray("dude")]
 script = ExtResource("4_7cx2x")
 dude = NodePath("..")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1920453919]
-shape = SubResource("CircleShape2D_kry3j")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1450487737]
+shape = SubResource("CircleShape2D_ee6w5")

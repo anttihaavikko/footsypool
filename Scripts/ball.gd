@@ -28,4 +28,4 @@ func bounce(dir: Vector2):
 			bounce(kicker.reflect(dir, result.normal))
 
 func can_continue() -> bool:
-	return bounces < 3
+	return bounces < 10
