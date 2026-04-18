@@ -42,6 +42,7 @@ func bounce(dir: Vector2):
 			else:
 				main.bad("LOST THE BALL!", pos)
 				main.reset_multi()
+				main.failed()
 			return
 		if result.goal:
 			Effects.singleton.pop("[wave][font_size=90]GOAL!", pos)
@@ -54,6 +55,10 @@ func bounce(dir: Vector2):
 			main.pop_multi(pos)
 			main.cam.shake(3, 0.1)
 			bounce(kicker.reflect(dir, result.normal))
+		else:
+			await get_tree().create_timer(0.4).timeout
+			main.bad("DROPPED THE BALL!", pos)
+			main.failed()
 
 func can_continue() -> bool:
 	return bounces < 10

@@ -8,7 +8,17 @@
 [ext_resource type="FontFile" uid="uid://db8vhjshhrvdi" path="res://Misc/norwester.otf" id="7_o66bj"]
 [ext_resource type="Texture2D" uid="uid://dfvmqyle4s6ud" path="res://Sprites/num_spot.png" id="8_i4xq5"]
 [ext_resource type="Script" uid="uid://d21tebxx08yd3" path="res://_Starter/Scripts/limb_live.gd" id="8_o66bj"]
+[ext_resource type="Texture2D" uid="uid://uv58kemqun88" path="res://Sprites/hair1.png" id="9_1e1ve"]
 [ext_resource type="Script" uid="uid://cahkyqjkmgnwc" path="res://_Starter/Scripts/visible_node.gd" id="9_i4xq5"]
+[ext_resource type="Shader" uid="uid://7gwbqnj5dg4s" path="res://_Starter/Shaders/wavy.gdshader" id="9_m3f3w"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rjfuf"]
+shader = ExtResource("9_m3f3w")
+shader_parameter/amount = 20.0
+shader_parameter/frequency = 3.0
+shader_parameter/speed = 8.0
+shader_parameter/flip = false
+shader_parameter/world_amount = 0.01
 
 [sub_resource type="Animation" id="Animation_m3f3w"]
 length = 0.001
@@ -152,7 +162,7 @@ tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
 tracks/0/path = NodePath("Body:position")
-tracks/0/interp = 1
+tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.2, 0.26398158, 0.46666667, 0.53333336),
@@ -200,7 +210,7 @@ tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
 tracks/4/path = NodePath("Body:rotation")
-tracks/4/interp = 1
+tracks/4/interp = 2
 tracks/4/loop_wrap = true
 tracks/4/keys = {
 "times": PackedFloat32Array(0),
@@ -401,7 +411,7 @@ tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
 tracks/0/path = NodePath("Body:position")
-tracks/0/interp = 1
+tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.21666667, 0.53333336),
@@ -449,7 +459,7 @@ tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
 tracks/4/path = NodePath("Body:rotation")
-tracks/4/interp = 1
+tracks/4/interp = 2
 tracks/4/loop_wrap = true
 tracks/4/keys = {
 "times": PackedFloat32Array(0, 0.21602896),
@@ -461,7 +471,7 @@ tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
 tracks/5/path = NodePath("LL:position")
-tracks/5/interp = 1
+tracks/5/interp = 2
 tracks/5/loop_wrap = true
 tracks/5/keys = {
 "times": PackedFloat32Array(0, 0.11677657, 0.16666667, 0.3),
@@ -513,7 +523,7 @@ tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
 tracks/0/path = NodePath("Body:position")
-tracks/0/interp = 1
+tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.21666667, 0.53333336),
@@ -561,13 +571,13 @@ tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
 tracks/4/path = NodePath("Body:rotation")
-tracks/4/interp = 1
+tracks/4/interp = 2
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.21602896),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0, 0.21602896, 0.53333336),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [0.0, -0.16057029118347813]
+"values": [0.0, -0.16057029118347813, 0.0]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
@@ -576,22 +586,22 @@ tracks/5/path = NodePath("LL:position")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
-"times": PackedFloat32Array(0, 0.21554458),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0, 0.21554458, 0.53333336),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector2(-30, 0), Vector2(-30, -15)]
+"values": [Vector2(-30, 0), Vector2(-30, -15), Vector2(-30, 0)]
 }
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
 tracks/6/path = NodePath("RL:position")
-tracks/6/interp = 1
+tracks/6/interp = 2
 tracks/6/loop_wrap = true
 tracks/6/keys = {
-"times": PackedFloat32Array(0, 0.06666667, 0.16666667, 0.23685557),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.06666667, 0.16666667, 0.26666668, 0.4, 0.53333336),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(32, 0), Vector2(13, -18), Vector2(45, -20), Vector2(13, -18)]
+"values": [Vector2(32, 0), Vector2(13, -18), Vector2(45, -20), Vector2(13, -18), Vector2(19, -21.2), Vector2(32, 0)]
 }
 tracks/7/type = "value"
 tracks/7/imported = false
@@ -984,16 +994,17 @@ _data = {
 [sub_resource type="CircleShape2D" id="CircleShape2D_ee6w5"]
 radius = 33.01515
 
-[node name="Dude" type="Node2D" unique_id=470400149 node_paths=PackedStringArray("body", "anim", "spot", "number", "sprite", "brow")]
+[node name="Dude" type="Node2D" unique_id=470400149 node_paths=PackedStringArray("body", "anim", "spot", "number", "sprite", "brow", "hairs")]
 self_modulate = Color(1, 0.49411765, 0.41960785, 1)
 script = ExtResource("1_3qfnf")
 body = NodePath("StaticBody2D")
 anim = NodePath("AnimationPlayer")
 spot = NodePath("Body/Torso/Spot Wrap/Spot")
 number = NodePath("Body/Torso/Spot Wrap/Number")
-enemy_colors = Array[Color]([Color(1, 0.6509804, 0.61960787, 1)])
+enemy_colors = Array[Color]([Color(1, 0.6509804, 0.61960787, 1), Color(0.54901963, 0.36862746, 0.34509805, 1)])
 sprite = NodePath("Body/Torso")
 brow = NodePath("Body/Torso/Face/Brow")
+hairs = [NodePath("Body/Torso/Hair")]
 
 [node name="Shadow" type="Sprite2D" parent="." unique_id=1347818289]
 self_modulate = Color(0, 0, 0, 0.3254902)
@@ -1008,7 +1019,7 @@ rotation = 0.065639265
 [node name="Leg Right" type="Line2D" parent="Body" unique_id=1526076831 node_paths=PackedStringArray("target")]
 self_modulate = Color(0, 0, 0, 1)
 position = Vector2(19.567562, -17.268852)
-points = PackedVector2Array(0, 0, 10.312983, 10.892308, 14.445593, 25.311798)
+points = PackedVector2Array(0, 0, 11.445908, 9.694904, 26.972809, 22.846497)
 width = 7.0
 default_color = Color(0, 0, 0, 1)
 joint_mode = 2
@@ -1023,7 +1034,7 @@ metadata/_custom_type_script = "uid://d21tebxx08yd3"
 [node name="Leg Left" type="Line2D" parent="Body" unique_id=2121099654 node_paths=PackedStringArray("target")]
 self_modulate = Color(0, 0, 0, 1)
 position = Vector2(-16.432438, -17.268852)
-points = PackedVector2Array(0, 0, -13.535107, 6.4653625, -11.771812, 21.361362)
+points = PackedVector2Array(0, 0, -10.969818, 10.230499, -11.290413, 25.227072)
 width = 7.0
 default_color = Color(0, 0, 0, 1)
 joint_mode = 2
@@ -1037,7 +1048,7 @@ metadata/_custom_type_script = "uid://d21tebxx08yd3"
 [node name="Arm Left" type="Line2D" parent="Body" unique_id=1196108261 node_paths=PackedStringArray("target")]
 self_modulate = Color(0, 0, 0, 1)
 position = Vector2(-22, -27.17167)
-points = PackedVector2Array(0, 0, -14.443209, 4.0489235, -21.21509, 17.433304)
+points = PackedVector2Array(0, 0, -14.227116, 4.7528114, -22.442886, 17.302763)
 width = 7.0
 default_color = Color(0, 0, 0, 1)
 joint_mode = 2
@@ -1058,7 +1069,7 @@ metadata/_custom_type_script = "uid://cahkyqjkmgnwc"
 [node name="Arm Right" type="Line2D" parent="Body" unique_id=905457294 node_paths=PackedStringArray("target")]
 self_modulate = Color(0, 0, 0, 1)
 position = Vector2(22, -28.171669)
-points = PackedVector2Array(0, 0, 11.292032, -9.873703, 14.2242565, -24.584312)
+points = PackedVector2Array(0, 0, 14.904499, -1.6899414, 19.124828, 12.704117)
 width = 7.0
 default_color = Color(0, 0, 0, 1)
 joint_mode = 2
@@ -1088,10 +1099,10 @@ scale = Vector2(3.5487604, 3.5487604)
 
 [node name="Brow" type="ColorRect" parent="Body/Torso/Face" unique_id=1482851865]
 visible = false
-offset_left = -14.458242
-offset_top = -8.674942
-offset_right = 14.458244
-offset_bottom = -1.4458237
+offset_left = -15.083471
+offset_top = -7.7200527
+offset_right = 16.724665
+offset_bottom = -0.49093437
 color = Color(1, 0.6509804, 0.61960787, 1)
 
 [node name="Spot Wrap" type="Node2D" parent="Body/Torso" unique_id=1106606393]
@@ -1115,6 +1126,13 @@ text = "1"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Hair" type="Sprite2D" parent="Body/Torso" unique_id=1386953691]
+self_modulate = Color(1, 0.6509804, 0.61960787, 1)
+material = SubResource("ShaderMaterial_rjfuf")
+position = Vector2(6.72814e-06, -179.9437)
+scale = Vector2(0.8788287, 0.8788287)
+texture = ExtResource("9_1e1ve")
+
 [node name="RL" type="Node2D" parent="." unique_id=2113312213]
 position = Vector2(32, 0)
 script = ExtResource("9_i4xq5")
@@ -1132,7 +1150,7 @@ metadata/_custom_type_script = "uid://cahkyqjkmgnwc"
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1822279040]
 libraries/ = SubResource("AnimationLibrary_m3f3w")
 autoplay = &"idle"
-blend_times = [&"run", &"idle", 0.3, &"run", &"run", 0.2]
+blend_times = [&"idle", &"run", 0.2, &"raise_left", &"idle", 0.2, &"raise_right", &"idle", 0.2, &"run", &"idle", 0.3]
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1868425134 node_paths=PackedStringArray("dude")]
 script = ExtResource("4_7cx2x")

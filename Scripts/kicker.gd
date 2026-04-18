@@ -49,17 +49,20 @@ func add_bounce(from: Vector2, dir: Vector2):
 func reflect(dir: Vector2, normal: Vector2) -> Vector2:
 	return dir - 2 * dir.dot(normal) * normal
 
-func pass_ball():
-	current = main.get_closest(ball.global_position)
+func pass_ball(include_enemies: bool):
+	current = main.get_closest(ball.global_position, include_enemies)
 	current.toggle_collision(false)
 	get_tree().create_tween().tween_property(ball, "position", current.global_position, 0.3).set_trans(Tween.TRANS_BOUNCE)
 	await get_tree().create_timer(0.3 * 0.5).timeout
+	line.show()
 	current.hop()
 	current.touched = true
 	if current.player:
 		main.raise_hands()
 	else:
 		main.bad("LOST THE BALL!", current.global_position + Vector2.UP * 50)
+		main.reset_multi()
+		main.failed()
 
 func enable_kick():
 	if current and not current.player:
@@ -80,7 +83,7 @@ func _input(event: InputEvent) -> void:
 			main.dudes.back().move_to(mp)
 			get_tree().create_tween().tween_property(ball, "position", main.global_position, 0.3).set_trans(Tween.TRANS_BOUNCE)
 			await main.dudes.back().moved
-			pass_ball()
+			pass_ball(true)
 			await get_tree().create_timer(0.5).timeout
 			enable_kick()
 			return

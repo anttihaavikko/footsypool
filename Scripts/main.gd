@@ -17,6 +17,7 @@ var score := 100
 var level := 0
 var total_score := 0
 var shown_score := 0
+var has_failed := false
 
 func _ready() -> void:
 	kicker.line.hide()
@@ -43,8 +44,8 @@ func add_dude(player: bool, pos: Vector2):
 	if not player: dude.make_enemy()
 	dude.set_number(player_count if player else enemy_count)
 
-func get_closest(pos: Vector2) -> Dude:
-	var sorted := dudes.duplicate()
+func get_closest(pos: Vector2, include_enemies: bool) -> Dude:
+	var sorted := dudes.filter(func(d: Dude): return d.player or include_enemies).duplicate()
 	sorted.sort_custom(func(a: Dude, b: Dude): return pos.distance_to(a.global_position) < pos.distance_to(b.global_position))
 	return sorted.front()
 
@@ -100,3 +101,16 @@ func lower_hands():
 func reset_multi():
 	multi = 1
 	multi_label.text = "x1 "
+
+func failed():
+	if has_failed:
+		await get_tree().create_timer(0.7).timeout
+		Effects.singleton.pop("[wave][font_size=80]GAME OVER", global_position)
+	else:
+		await get_tree().create_timer(0.75).timeout
+		has_failed = true
+		Effects.singleton.pop("[wave][font_size=50]Last chance...", global_position)
+		await get_tree().create_timer(0.5).timeout
+		kicker.pass_ball(false)
+		await get_tree().create_timer(0.3).timeout
+		kicker.enable_kick()
