@@ -121,3 +121,6 @@ func failed():
 func wait_and_shake(delay: float):
 	await get_tree().create_timer(delay).timeout
 	cam.shake(5, 0.1)
+
+func halve_score():
+	score = roundi(score * 0.5)

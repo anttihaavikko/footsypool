@@ -17,7 +17,7 @@ func bounce(dir: Vector2):
 		var caught: bool = result.catcher and (bounces > 1 or not result.catcher.player)
 		var duration := 0.3
 		var pos: Vector2 = result.catcher.global_position if caught else result.hit
-		if result.catcher and not caught:
+		if result.catcher and not caught and not result.catcher.touched:
 			main.add_score(roundi(pow(result.catcher.score, 2) * 10), pos)
 			result.catcher.kick_after(dir.x > 0, duration * 0.8)
 		var spot := (pos + global_position) * 0.5
@@ -33,6 +33,7 @@ func bounce(dir: Vector2):
 				if result.catcher.touched:
 					main.bad("DOUBLE TOUCH!", pos)
 					main.reset_multi()
+					main.halve_score()
 				else:
 					main.add_score(roundi(pow(result.catcher.score, 2) * 10), pos)
 				kicker.current = result.catcher
