@@ -36,3 +36,12 @@ func make_enemy():
 func set_number(num: int):
 	score = num
 	number.text = str(num)
+
+func kick(left: bool):
+	anim.play("kick_left" if left else "kick_right")
+	await get_tree().create_timer(0.3).timeout
+	anim.play("idle")
+
+func kick_after(left: bool, delay: float):
+	await get_tree().create_timer(delay).timeout
+	kick(left)

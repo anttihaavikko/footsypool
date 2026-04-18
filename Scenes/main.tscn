@@ -11,7 +11,7 @@
 [ext_resource type="Script" uid="uid://b0fr17vp8abvx" path="res://_Starter/Scripts/dev_restart.gd" id="7_6bp64"]
 [ext_resource type="Texture2D" uid="uid://cspmmrbtbfuq6" path="res://Sprites/area.png" id="8_344ge"]
 [ext_resource type="Texture2D" uid="uid://dp643tgmgqop2" path="res://Sprites/spot_ring.png" id="10_hptm8"]
-[ext_resource type="Script" uid="uid://ova7wngb7x7i" path="res://Scripts/camera.gd" id="12_6iyac"]
+[ext_resource type="Script" uid="uid://ova7wngb7x7i" path="res://_Starter/Scripts/camera.gd" id="12_6iyac"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_8gbba"]
 

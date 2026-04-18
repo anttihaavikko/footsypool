@@ -80,7 +80,11 @@ func _input(event: InputEvent) -> void:
 		if kicking:
 			kicking = false
 			line.hide()
-			ball.kick(get_dir())
+			var d := get_dir()
+			if current:
+				current.kick(d.x < 0)
+			await get_tree().create_timer(0.1).timeout
+			ball.kick(d)
 		if current:
 			await get_tree().create_timer(0.1).timeout
 			current.toggle_collision(true)

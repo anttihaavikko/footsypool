@@ -12,19 +12,23 @@ func kick(dir: Vector2):
 
 func bounce(dir: Vector2):
 	bounces += 1
-	var result := kicker.get_hit(global_position, dir, bounces > 1)
+	var result := kicker.get_hit(global_position, dir, true)
 	if result.has("position"):
 		var caught: bool = result.catcher and (bounces > 1 or not result.catcher.player)
+		var duration := 0.3
+		if result.catcher and not caught:
+			result.catcher.kick_after(dir.x > 0, duration * 0.8)
 		var pos: Vector2 = result.catcher.global_position if caught else result.hit
 		var spot := (pos + global_position) * 0.5
 		if kicker.is_inside(spot):
 			main.spots.push_back(spot)
-		get_tree().create_tween().tween_property(self, "position", pos, 0.3).set_trans(Tween.TRANS_QUAD)
-		get_tree().create_tween().tween_property(sprite, "rotation_degrees", randf_range(0, 360), 0.3).set_trans(Tween.TRANS_BOUNCE)
-		await get_tree().create_timer(0.3).timeout
+		get_tree().create_tween().tween_property(self, "position", pos, duration).set_trans(Tween.TRANS_QUAD)
+		get_tree().create_tween().tween_property(sprite, "rotation_degrees", randf_range(0, 360), duration).set_trans(Tween.TRANS_BOUNCE)
+		await get_tree().create_timer(duration).timeout
 		if caught:
 			main.cam.shake(3, 0.1)
 			if result.catcher.player:
+				kicker.current = result.catcher
 				kicker.enable_kick()
 			return
 		if result.goal:
