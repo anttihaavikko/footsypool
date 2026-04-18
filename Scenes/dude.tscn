@@ -1027,7 +1027,7 @@ hairs = [NodePath("Body/Torso/Hair1"), NodePath("Body/Torso/Hair2"), NodePath("B
 catch_ring = NodePath("Ring")
 
 [node name="Shadow" type="Sprite2D" parent="." unique_id=1347818289]
-self_modulate = Color(0, 0, 0, 0.3254902)
+self_modulate = Color(0, 0, 0, 0.23529412)
 position = Vector2(0.5, -0.5000002)
 scale = Vector2(0.142, -0.034)
 texture = ExtResource("1_smxbw")
@@ -1044,7 +1044,7 @@ rotation = 0.065639265
 [node name="Leg Right" type="Line2D" parent="Body" unique_id=1526076831 node_paths=PackedStringArray("target")]
 self_modulate = Color(0, 0, 0, 1)
 position = Vector2(19.567562, -17.268852)
-points = PackedVector2Array(0, 0, 12.514885, 8.269078, 12.432438, 23.268852)
+points = PackedVector2Array(0, 0, 13.230621, 7.0675774, 11.341873, 21.948187)
 width = 7.0
 width_curve = SubResource("Curve_ix1ld")
 default_color = Color(0, 0, 0, 1)
@@ -1060,7 +1060,7 @@ metadata/_custom_type_script = "uid://d21tebxx08yd3"
 [node name="Leg Left" type="Line2D" parent="Body" unique_id=2121099654 node_paths=PackedStringArray("target")]
 self_modulate = Color(0, 0, 0, 1)
 position = Vector2(-16.432438, -17.268852)
-points = PackedVector2Array(0, 0, -12.489309, 8.307656, -13.567562, 23.268852)
+points = PackedVector2Array(0, 0, -14.916902, 1.5767288, -17.73565, 16.309504)
 width = 7.0
 width_curve = SubResource("Curve_ix1ld")
 default_color = Color(0, 0, 0, 1)
@@ -1075,7 +1075,7 @@ metadata/_custom_type_script = "uid://d21tebxx08yd3"
 [node name="Arm Left" type="Line2D" parent="Body" unique_id=1196108261 node_paths=PackedStringArray("target")]
 self_modulate = Color(0, 0, 0, 1)
 position = Vector2(-22, -27.17167)
-points = PackedVector2Array(0, 0, -14.800289, 2.439558, -23, 15)
+points = PackedVector2Array(0, 0, -14.928432, 1.46352, -23.934353, 13.45908)
 width = 7.0
 width_curve = SubResource("Curve_ix1ld")
 default_color = Color(0, 0, 0, 1)
@@ -1097,7 +1097,7 @@ metadata/_custom_type_script = "uid://cahkyqjkmgnwc"
 [node name="Arm Right" type="Line2D" parent="Body" unique_id=905457294 node_paths=PackedStringArray("target")]
 self_modulate = Color(0, 0, 0, 1)
 position = Vector2(22, -28.171669)
-points = PackedVector2Array(0, 0, 14.850327, 2.1137314, 24, 14)
+points = PackedVector2Array(0, 0, 14.679701, 3.0832424, 23.030027, 15.544064)
 width = 7.0
 width_curve = SubResource("Curve_ix1ld")
 default_color = Color(0, 0, 0, 1)

@@ -65,6 +65,7 @@ _data = {
 }
 
 [node name="Pop" type="Node2D" unique_id=1896719746 node_paths=PackedStringArray("label", "anim")]
+z_index = 2048
 script = ExtResource("1_2mv02")
 label = NodePath("Wrap/Content")
 anim = NodePath("Wrap/Content/AnimationPlayer")

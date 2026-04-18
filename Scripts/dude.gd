@@ -71,3 +71,6 @@ func raise():
 func reset():
 	anim.speed_scale = get_anim_speed()
 	anim.play("idle")
+
+func _process(_delta: float) -> void:
+	z_index = roundi(global_position.y)

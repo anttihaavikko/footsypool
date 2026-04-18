@@ -63,7 +63,7 @@ func next_level():
 	kicker.line.hide()
 	await get_tree().create_timer(0.5).timeout
 	# ball.global_position = global_position
-	for amt in floori((level + 1.0) / 5) + 1:
+	for amt in floori(level / 5.0) + 1:
 		if spots.size() > 0:
 			var spot := spots.pick_random() as Vector2
 			add_dude(false, spot)

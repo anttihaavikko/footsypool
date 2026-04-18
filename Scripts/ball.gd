@@ -63,3 +63,6 @@ func bounce(dir: Vector2):
 
 func can_continue() -> bool:
 	return bounces < 10
+
+func _process(_delta: float) -> void:
+	z_index = roundi(global_position.y)

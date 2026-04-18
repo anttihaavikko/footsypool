@@ -210,7 +210,7 @@ main = NodePath("../Main")
 sprite = NodePath("Ball")
 
 [node name="Shadow" type="Sprite2D" parent="Ball" unique_id=479112936]
-self_modulate = Color(0, 0, 0, 0.3254902)
+self_modulate = Color(0, 0, 0, 0.23529412)
 position = Vector2(0, 18)
 scale = Vector2(0.09989607, -0.043055933)
 texture = ExtResource("2_bo1nx")
