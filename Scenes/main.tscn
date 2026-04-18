@@ -1,10 +1,70 @@
 [gd_scene format=3 uid="uid://bpt7unmea0ebm"]
 
 [ext_resource type="Texture2D" uid="uid://dgg21de6mpfpc" path="res://Sprites/ball.png" id="1_jjgbg"]
+[ext_resource type="Script" uid="uid://bkpqvtdgtryx0" path="res://Scripts/kicker.gd" id="1_kry3j"]
 [ext_resource type="Texture2D" uid="uid://cijvrkcbnjaal" path="res://_Starter/Sprites/circle.png" id="2_bo1nx"]
 [ext_resource type="Texture2D" uid="uid://cgqqol0dn6hl4" path="res://Sprites/dude.png" id="3_8gbba"]
+[ext_resource type="Script" uid="uid://bnlyvi44xpv4y" path="res://Scripts/ball.gd" id="3_jjvhh"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_8gbba"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_21xkr"]
+normal = Vector2(0, 1)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_jjvhh"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_kry3j"]
+normal = Vector2(-1, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kry3j"]
+size = Vector2(393, 89)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kry3j"]
+radius = 157.1571
 
 [node name="Main" type="Node2D" unique_id=356622457]
+
+[node name="Edges" type="Node" parent="." unique_id=982390250]
+
+[node name="Edge Bottom" type="StaticBody2D" parent="Edges" unique_id=2026946044]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Edges/Edge Bottom" unique_id=2011234520]
+position = Vector2(983, 968)
+shape = SubResource("WorldBoundaryShape2D_8gbba")
+
+[node name="Edge Top" type="StaticBody2D" parent="Edges" unique_id=328883835]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Edges/Edge Top" unique_id=272215765]
+position = Vector2(958, 175)
+shape = SubResource("WorldBoundaryShape2D_21xkr")
+
+[node name="Edge Left" type="StaticBody2D" parent="Edges" unique_id=776756845]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Edges/Edge Left" unique_id=928132683]
+position = Vector2(478, 608)
+shape = SubResource("WorldBoundaryShape2D_jjvhh")
+
+[node name="Edge Right" type="StaticBody2D" parent="Edges" unique_id=726713183]
+position = Vector2(0, -1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Edges/Edge Right" unique_id=402790124]
+position = Vector2(1451, 608)
+shape = SubResource("WorldBoundaryShape2D_kry3j")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Edges" unique_id=2110959863]
+position = Vector2(612, 190)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Edges/StaticBody2D" unique_id=565446562]
+position = Vector2(-36.5, -20.5)
+shape = SubResource("RectangleShape2D_kry3j")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="Edges" unique_id=836481330]
+position = Vector2(1376, 192)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Edges/StaticBody2D2" unique_id=933901320]
+position = Vector2(-36.5, -20.5)
+shape = SubResource("RectangleShape2D_kry3j")
 
 [node name="Bg" type="ColorRect" parent="." unique_id=1016406022]
 offset_left = -275.0
@@ -27,6 +87,18 @@ offset_right = 1142.0
 offset_bottom = 311.0
 color = Color(0.6627451, 0.9411765, 0.81960785, 1)
 
+[node name="Kicker" type="Node2D" parent="." unique_id=1984307748 node_paths=PackedStringArray("ball", "line")]
+script = ExtResource("1_kry3j")
+ball = NodePath("../Ball")
+line = NodePath("../Kick Line")
+
+[node name="Kick Line" type="Line2D" parent="." unique_id=2123650243]
+points = PackedVector2Array(874, 242, 1038, 900)
+width = 20.0
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
 [node name="Dude" type="Node2D" parent="." unique_id=419813648]
 position = Vector2(1038.0001, 867.00006)
 scale = Vector2(0.23611917, 0.23611917)
@@ -41,8 +113,15 @@ texture = ExtResource("2_bo1nx")
 position = Vector2(5.5386324, -249.23846)
 texture = ExtResource("3_8gbba")
 
-[node name="Ball" type="Node2D" parent="." unique_id=5689709]
+[node name="StaticBody2D" type="StaticBody2D" parent="Dude" unique_id=1574333870]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Dude/StaticBody2D" unique_id=664089274]
+shape = SubResource("CircleShape2D_kry3j")
+
+[node name="Ball" type="Node2D" parent="." unique_id=5689709 node_paths=PackedStringArray("kicker")]
 position = Vector2(981, 851)
+script = ExtResource("3_jjvhh")
+kicker = NodePath("../Kicker")
 
 [node name="Shadow" type="Sprite2D" parent="Ball" unique_id=479112936]
 self_modulate = Color(0, 0, 0, 0.3254902)
