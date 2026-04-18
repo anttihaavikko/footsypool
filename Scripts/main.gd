@@ -1,0 +1,34 @@
+class_name Main extends Node2D
+
+@export var kicker: Kicker
+@export var dude_prefab: PackedScene
+@export var ball: Ball
+
+var dudes: Array[Dude] = []
+var spots: Array[Vector2] = []
+
+func _ready() -> void:
+	kicker.line.hide()
+	add_dude(true, global_position)
+
+func add_dude(player: bool, pos: Vector2):
+	var dude := dude_prefab.instantiate() as Dude
+	dudes.push_back(dude)
+	add_child(dude)
+	dude.position = Vector2(0, 300) if player else Vector2(0, -1300)
+	dude.move_to(pos)
+	dude.player = player
+	if not player: dude.modulate = Color.html("#FF7E6B")
+
+func get_closest(pos: Vector2) -> Dude:
+	var sorted := dudes.duplicate()
+	sorted.sort_custom(func(a: Dude, b: Dude): return pos.distance_to(a.global_position) < pos.distance_to(b.global_position))
+	return sorted.front()
+
+func next_level():
+	await get_tree().create_timer(0.5).timeout
+	ball.global_position = global_position
+	add_dude(false, spots.pick_random())
+	add_dude(true, global_position)
+	kicker.placing = true
+	spots.clear()

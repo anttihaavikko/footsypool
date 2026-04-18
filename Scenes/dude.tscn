@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dtexr3xoe4sky"]
+
+[ext_resource type="Script" uid="uid://cwqttq0gfp7r8" path="res://Scripts/dude.gd" id="1_3qfnf"]
+[ext_resource type="Texture2D" uid="uid://cijvrkcbnjaal" path="res://_Starter/Sprites/circle.png" id="1_smxbw"]
+[ext_resource type="Texture2D" uid="uid://cgqqol0dn6hl4" path="res://Sprites/dude.png" id="2_3qfnf"]
+[ext_resource type="Script" uid="uid://b2krsg1pv25ww" path="res://Scripts/catcher.gd" id="4_7cx2x"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kry3j"]
+radius = 157.1571
+
+[node name="Dude" type="Node2D" unique_id=470400149 node_paths=PackedStringArray("body")]
+self_modulate = Color(1, 0.49411765, 0.41960785, 1)
+scale = Vector2(0.23611917, 0.23611917)
+script = ExtResource("1_3qfnf")
+body = NodePath("StaticBody2D")
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=1347818289]
+self_modulate = Color(0, 0, 0, 0.3254902)
+position = Vector2(0, 5.5384455)
+scale = Vector2(0.5568012, -0.22154665)
+texture = ExtResource("1_smxbw")
+
+[node name="Torso" type="Sprite2D" parent="." unique_id=1643598325]
+position = Vector2(5.5386324, -249.23846)
+texture = ExtResource("2_3qfnf")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=51541139 node_paths=PackedStringArray("dude")]
+script = ExtResource("4_7cx2x")
+dude = NodePath("..")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1920453919]
+shape = SubResource("CircleShape2D_kry3j")

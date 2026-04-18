@@ -1,6 +1,7 @@
 class_name Ball extends Node2D
 
 @export var kicker: Kicker
+@export var main: Main
 
 var bounces := 0
 
@@ -12,12 +13,19 @@ func bounce(dir: Vector2):
 	bounces += 1
 	var result := kicker.get_hit(global_position, dir)
 	if result.has("position"):
-		get_tree().create_tween().tween_property(self, "position", result.hit, 0.3).set_trans(Tween.TRANS_QUAD)
+		var caught: bool = result.catcher and bounces > 1
+		var pos: Vector2 = result.catcher.global_position if caught else result.hit
+		main.spots.push_back((pos + global_position) * 0.5)
+		get_tree().create_tween().tween_property(self, "position", pos, 0.3).set_trans(Tween.TRANS_QUAD)
 		await get_tree().create_timer(0.3).timeout
+		if caught:
+			kicker.enable_kick()
+			return
+		if result.goal:
+			main.next_level()
+			return
 		if can_continue():
 			bounce(kicker.reflect(dir, result.normal))
-		else:
-			kicker.line.show()
 
 func can_continue() -> bool:
 	return bounces < 3
