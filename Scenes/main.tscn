@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://bpt7unmea0ebm"]
+
+[ext_resource type="Texture2D" uid="uid://dgg21de6mpfpc" path="res://Sprites/ball.png" id="1_jjgbg"]
+[ext_resource type="Texture2D" uid="uid://cijvrkcbnjaal" path="res://_Starter/Sprites/circle.png" id="2_bo1nx"]
+[ext_resource type="Texture2D" uid="uid://cgqqol0dn6hl4" path="res://Sprites/dude.png" id="3_8gbba"]
+
+[node name="Main" type="Node2D" unique_id=356622457]
+
+[node name="Bg" type="ColorRect" parent="." unique_id=1016406022]
+offset_left = -275.0
+offset_top = -207.0
+offset_right = 2199.0
+offset_bottom = 1297.0
+color = Color(0, 0, 0, 1)
+
+[node name="Area" type="ColorRect" parent="." unique_id=206575637]
+offset_left = 478.0
+offset_top = 216.0
+offset_right = 1451.0
+offset_bottom = 969.0
+color = Color(0.6627451, 0.9411765, 0.81960785, 1)
+
+[node name="Goal" type="ColorRect" parent="." unique_id=1575990168]
+offset_left = 771.0
+offset_top = 176.0
+offset_right = 1142.0
+offset_bottom = 311.0
+color = Color(0.6627451, 0.9411765, 0.81960785, 1)
+
+[node name="Dude" type="Node2D" parent="." unique_id=419813648]
+position = Vector2(1038.0001, 867.00006)
+scale = Vector2(0.23611917, 0.23611917)
+
+[node name="Shadow" type="Sprite2D" parent="Dude" unique_id=2124051833]
+self_modulate = Color(0, 0, 0, 0.3254902)
+position = Vector2(0, 5.5384455)
+scale = Vector2(0.5568012, -0.22154665)
+texture = ExtResource("2_bo1nx")
+
+[node name="Torso" type="Sprite2D" parent="Dude" unique_id=898489373]
+position = Vector2(5.5386324, -249.23846)
+texture = ExtResource("3_8gbba")
+
+[node name="Ball" type="Node2D" parent="." unique_id=5689709]
+position = Vector2(981, 851)
+
+[node name="Shadow" type="Sprite2D" parent="Ball" unique_id=479112936]
+self_modulate = Color(0, 0, 0, 0.3254902)
+position = Vector2(0, 18)
+scale = Vector2(0.07804381, -0.043055933)
+texture = ExtResource("2_bo1nx")
+
+[node name="Ball" type="Sprite2D" parent="Ball" unique_id=1493181873]
+scale = Vector2(0.23722549, 0.23722549)
+texture = ExtResource("1_jjgbg")
