@@ -10,6 +10,9 @@ var spots: Array[Vector2] = []
 func _ready() -> void:
 	kicker.line.hide()
 	add_dude(true, global_position)
+	await dudes.back().moved
+	kicker.line.show()
+	kicker.placing = true
 
 func add_dude(player: bool, pos: Vector2):
 	var dude := dude_prefab.instantiate() as Dude
@@ -26,9 +29,13 @@ func get_closest(pos: Vector2) -> Dude:
 	return sorted.front()
 
 func next_level():
+	kicker.line.hide()
 	await get_tree().create_timer(0.5).timeout
-	ball.global_position = global_position
-	add_dude(false, spots.pick_random())
+	# ball.global_position = global_position
+	if spots.size() > 0:
+		add_dude(false, spots.pick_random())
 	add_dude(true, global_position)
+	await dudes.back().moved
 	kicker.placing = true
+	kicker.line.show()
 	spots.clear()

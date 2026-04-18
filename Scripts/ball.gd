@@ -11,17 +11,18 @@ func kick(dir: Vector2):
 
 func bounce(dir: Vector2):
 	bounces += 1
-	var result := kicker.get_hit(global_position, dir)
+	var result := kicker.get_hit(global_position, dir, bounces > 1)
 	if result.has("position"):
 		var caught: bool = result.catcher and (bounces > 1 or not result.catcher.player)
 		var pos: Vector2 = result.catcher.global_position if caught else result.hit
 		var spot := (pos + global_position) * 0.5
-		if spot.distance_to(main.global_position) > 200:
+		if kicker.is_inside(spot):
 			main.spots.push_back(spot)
 		get_tree().create_tween().tween_property(self, "position", pos, 0.3).set_trans(Tween.TRANS_QUAD)
 		await get_tree().create_timer(0.3).timeout
 		if caught:
-			kicker.enable_kick()
+			if result.catcher.player:
+				kicker.enable_kick()
 			return
 		if result.goal:
 			main.next_level()

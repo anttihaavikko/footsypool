@@ -6,9 +6,11 @@
 [ext_resource type="PackedScene" uid="uid://dtexr3xoe4sky" path="res://Scenes/dude.tscn" id="2_21xkr"]
 [ext_resource type="Texture2D" uid="uid://cijvrkcbnjaal" path="res://_Starter/Sprites/circle.png" id="2_bo1nx"]
 [ext_resource type="Script" uid="uid://bnlyvi44xpv4y" path="res://Scripts/ball.gd" id="3_jjvhh"]
-[ext_resource type="Texture2D" uid="uid://73mi86khkd0u" path="res://Sprites/dashed.png" id="3_ynf5e"]
+[ext_resource type="Texture2D" uid="uid://dg0vam738aq31" path="res://Sprites/dashed.svg" id="3_ynf5e"]
+[ext_resource type="Texture2D" uid="uid://nb5gcduaaq4o" path="res://Sprites/cross.png" id="5_d1ilt"]
 [ext_resource type="Script" uid="uid://b0fr17vp8abvx" path="res://_Starter/Scripts/dev_restart.gd" id="7_6bp64"]
 [ext_resource type="Texture2D" uid="uid://cspmmrbtbfuq6" path="res://Sprites/area.png" id="8_344ge"]
+[ext_resource type="Texture2D" uid="uid://dp643tgmgqop2" path="res://Sprites/spot_ring.png" id="10_hptm8"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_8gbba"]
 
@@ -93,26 +95,45 @@ offset_right = 1142.0
 offset_bottom = 311.0
 color = Color(0.6627451, 0.9411765, 0.81960785, 1)
 
+[node name="Field Area" type="Area2D" parent="." unique_id=1109767572]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Field Area" unique_id=634233521]
+position = Vector2(-2, -3)
+polygon = PackedVector2Array(480, 217, 737, 213, 739, 356, 1194, 353, 1193, 213, 1459, 214, 1460, 970, 1119, 970, 1103, 895, 1047, 835, 966, 809, 870, 836, 824, 894, 812, 971, 474, 968)
+
 [node name="Field" type="Sprite2D" parent="." unique_id=307636371]
 position = Vector2(966, 570.00006)
 scale = Vector2(1.7915213, 1.7915213)
 texture = ExtResource("8_344ge")
 
 [node name="Kick Line" type="Line2D" parent="." unique_id=2123650243]
-texture_filter = 1
-texture_repeat = 3
-points = PackedVector2Array(874, 242, 1038, 900)
+texture_repeat = 2
+points = PackedVector2Array(1257, 644, 580, 812, 583, 822, 1191, 779, 1199, 811, 1038, 900)
 texture = ExtResource("3_ynf5e")
 texture_mode = 1
 joint_mode = 2
 begin_cap_mode = 2
 end_cap_mode = 2
 
-[node name="Kicker" type="Node2D" parent="." unique_id=1984307748 node_paths=PackedStringArray("ball", "line", "main")]
+[node name="Cursor" type="Node2D" parent="." unique_id=868482806]
+
+[node name="Spot" type="Sprite2D" parent="Cursor" unique_id=77431135]
+scale = Vector2(1.0428027, 1.0428027)
+texture = ExtResource("10_hptm8")
+
+[node name="Cross" type="Sprite2D" parent="Cursor" unique_id=1723250711]
+scale = Vector2(1.0428027, 1.0428027)
+texture = ExtResource("5_d1ilt")
+
+[node name="Kicker" type="Node2D" parent="." unique_id=1984307748 node_paths=PackedStringArray("ball", "line", "main", "field", "cursor", "cursor_ring", "cursor_cross")]
 script = ExtResource("1_kry3j")
 ball = NodePath("../Ball")
 line = NodePath("../Kick Line")
 main = NodePath("../Main")
+field = NodePath("../Field Area/CollisionPolygon2D")
+cursor = NodePath("../Cursor")
+cursor_ring = NodePath("../Cursor/Spot")
+cursor_cross = NodePath("../Cursor/Cross")
 
 [node name="Main" type="Node2D" parent="." unique_id=1427521217 node_paths=PackedStringArray("kicker", "ball")]
 position = Vector2(966, 935)

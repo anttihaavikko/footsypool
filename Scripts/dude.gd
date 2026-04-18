@@ -7,7 +7,8 @@ class_name Dude extends Node2D
 signal moved
 
 func move_to(pos: Vector2):
-	var duration := pos.distance_to(global_position) * 0.003
+	var speed_mod := 1.0 if player else 1.5
+	var duration := pos.distance_to(global_position) * 0.003 / speed_mod
 	get_tree().create_tween().tween_property(self, "global_position", pos, duration).set_trans(Tween.TRANS_QUAD)
 	anim.play("run")
 	anim.speed_scale = 3.5

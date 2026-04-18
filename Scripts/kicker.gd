@@ -3,27 +3,47 @@ class_name Kicker extends Node2D
 @export var ball: Ball
 @export var line: Line2D
 @export var main: Main
+@export var field: CollisionPolygon2D
+@export var cursor: Node2D
+@export var cursor_ring: Node2D
+@export var cursor_cross: Node2D
 
 var bounces := 0
-var placing := true
+var placing := false
 var current: Dude
 var kicking := false
+var line_len := 0.0
 
 func get_dir() -> Vector2:
 	return (line.get_global_mouse_position() - ball.global_position).normalized()
 
 func _process(_delta: float) -> void:
 	bounces = 0
+	line_len = 0
 	line.clear_points()
-	line.add_point(line.to_local(ball.global_position))
-	add_bounce(ball.global_position, get_dir())
+
+	var mp := line.get_global_mouse_position()
+	cursor_ring.visible = placing and is_inside(mp)
+	cursor_cross.visible = not cursor_ring.visible and placing
+
+	cursor.global_position = mp
+
+	if placing:
+		line.add_point(line.to_local(mp))
+		line.add_point(line.to_local(main.dudes.back().global_position))
+	
+	if kicking:
+		line.add_point(line.to_local(ball.global_position))
+		add_bounce(ball.global_position, get_dir())
 
 func add_bounce(from: Vector2, dir: Vector2):
-	var result = get_hit(from, dir)
+	var result = get_hit(from, dir, bounces > 0)
 	if result.has("hit") and bounces < 5:
+		line_len += from.distance_to(result.hit)
+		line.add_point(line.to_local(result.hit))
 		line.add_point(line.to_local(result.hit))
 		bounces += 1
-		if not result.goal and not result.catcher:
+		if not result.goal and not result.catcher and line_len < 1000:
 			add_bounce(result.hit, reflect(dir, result.normal))
 
 func reflect(dir: Vector2, normal: Vector2) -> Vector2:
@@ -40,11 +60,18 @@ func enable_kick():
 	line.show()
 	kicking = true
 
+func is_inside(pos: Vector2) -> bool:
+	return Geometry2D.is_point_in_polygon(pos, field.polygon)
+
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.is_pressed():
+		var mp := get_global_mouse_position()
 		if placing:
+			if not is_inside(mp):
+				return
 			placing = false
-			main.dudes.back().move_to(get_global_mouse_position())
+			main.dudes.back().move_to(mp)
+			get_tree().create_tween().tween_property(ball, "position", main.global_position, 0.3).set_trans(Tween.TRANS_BOUNCE)
 			await main.dudes.back().moved
 			pass_ball()
 			await get_tree().create_timer(0.5).timeout
@@ -58,7 +85,7 @@ func _input(event: InputEvent) -> void:
 			await get_tree().create_timer(0.1).timeout
 			current.toggle_collision(true)
 
-func get_hit(from: Vector2, dir: Vector2) -> Dictionary:
+func get_hit(from: Vector2, dir: Vector2, can_catch: bool) -> Dictionary:
 	var space_state = get_world_2d().direct_space_state
 	var query = PhysicsRayQueryParameters2D.create(from, from + dir * 1500)
 	var result := space_state.intersect_ray(query)
@@ -66,6 +93,6 @@ func get_hit(from: Vector2, dir: Vector2) -> Dictionary:
 		result.set("hit", result.position.move_toward(from, 10))
 		result.set("goal", result.has("collider") and result.collider.name == "Goal")
 		result.set("catcher", null)
-		if result.collider is Catcher and (bounces > 0 or not result.collider.dude.player):
+		if result.collider is Catcher and (can_catch or not result.collider.dude.player):
 			result.set("catcher", result.collider.dude)
 	return result
