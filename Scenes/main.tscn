@@ -17,6 +17,10 @@
 [ext_resource type="FontFile" uid="uid://db8vhjshhrvdi" path="res://Misc/norwester.otf" id="15_wsu2k"]
 [ext_resource type="Texture2D" uid="uid://bsjfitod7jr6a" path="res://Sprites/stripes.png" id="16_k12tt"]
 [ext_resource type="Texture2D" uid="uid://dryefur1nhn0i" path="res://Sprites/decos.png" id="17_h1bgf"]
+[ext_resource type="Script" uid="uid://clg7ymun2dxb2" path="res://_Starter/Scripts/options_menu.gd" id="18_b3802"]
+[ext_resource type="Texture2D" uid="uid://k5uyfm3uxpmo" path="res://_Starter/Sprites/menu-hamburger.png" id="19_fevyy"]
+[ext_resource type="Theme" uid="uid://dcgt6p5ro22q2" path="res://_Starter/Themes/theme.tres" id="19_hibaj"]
+[ext_resource type="Texture2D" uid="uid://cnwp67b5haw7c" path="res://_Starter/Sprites/fullscreen.png" id="21_pdsj5"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_8gbba"]
 
@@ -183,18 +187,20 @@ cursor = NodePath("../Cursor")
 cursor_ring = NodePath("../Cursor/Spot")
 cursor_cross = NodePath("../Cursor/Cross")
 
-[node name="Main" type="Node2D" parent="." unique_id=1427521217 node_paths=PackedStringArray("kicker", "ball", "cam", "multi_label", "score_label", "goal_score_label", "round_label", "name_label")]
+[node name="Main" type="Node2D" parent="." unique_id=1427521217 node_paths=PackedStringArray("kicker", "ball", "cam", "multi_label", "score_label", "goal_score_label", "round_label", "name_label", "buttons", "menu")]
 position = Vector2(966, 935)
 script = ExtResource("1_21xkr")
 kicker = NodePath("../Kicker")
 dude_prefab = ExtResource("2_21xkr")
 ball = NodePath("../Ball")
 cam = NodePath("../Camera2D")
-multi_label = NodePath("../CanvasLayer/Multi")
-score_label = NodePath("../CanvasLayer/Score")
+multi_label = NodePath("../CanvasLayer/Control/Multi")
+score_label = NodePath("../CanvasLayer/Control/Score")
 goal_score_label = NodePath("../Goal Score")
-round_label = NodePath("../CanvasLayer/Round")
-name_label = NodePath("../CanvasLayer/Name")
+round_label = NodePath("../CanvasLayer/Control/Round")
+name_label = NodePath("../CanvasLayer/Control/Name")
+buttons = [NodePath("../CanvasLayer/Control/Settings/Button"), NodePath("../CanvasLayer/Control/Settings/Button2")]
+menu = NodePath("../CanvasLayer/Control/Settings")
 
 [node name="Ball" type="Node2D" parent="." unique_id=5689709 node_paths=PackedStringArray("kicker", "main", "sprite")]
 position = Vector2(966, 935)
@@ -245,7 +251,17 @@ vertical_alignment = 1
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1760020158]
 
-[node name="Score" type="RichTextLabel" parent="CanvasLayer" unique_id=395574468]
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=1975974276]
+layout_direction = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Score" type="RichTextLabel" parent="CanvasLayer/Control" unique_id=395574468]
+layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
@@ -260,7 +276,8 @@ theme_override_font_sizes/normal_font_size = 90
 text = "0 "
 horizontal_alignment = 2
 
-[node name="Multi" type="RichTextLabel" parent="CanvasLayer" unique_id=1687967620]
+[node name="Multi" type="RichTextLabel" parent="CanvasLayer/Control" unique_id=1687967620]
+layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
@@ -275,7 +292,8 @@ theme_override_font_sizes/normal_font_size = 60
 text = "x1 "
 horizontal_alignment = 2
 
-[node name="Name" type="RichTextLabel" parent="CanvasLayer" unique_id=395377127]
+[node name="Name" type="RichTextLabel" parent="CanvasLayer/Control" unique_id=395377127]
+layout_mode = 0
 offset_left = 1.0
 offset_top = 4.0
 offset_right = 621.0
@@ -285,7 +303,8 @@ theme_override_fonts/normal_font = ExtResource("15_wsu2k")
 theme_override_font_sizes/normal_font_size = 60
 text = " Antti"
 
-[node name="Round" type="RichTextLabel" parent="CanvasLayer" unique_id=918857629]
+[node name="Round" type="RichTextLabel" parent="CanvasLayer/Control" unique_id=918857629]
+layout_mode = 0
 offset_left = 10.0
 offset_top = 77.0
 offset_right = 630.0
@@ -294,3 +313,111 @@ theme_override_constants/outline_size = 24
 theme_override_fonts/normal_font = ExtResource("15_wsu2k")
 theme_override_font_sizes/normal_font_size = 40
 text = " Round 1"
+
+[node name="Settings" type="ColorRect" parent="CanvasLayer/Control" unique_id=1364314142 node_paths=PackedStringArray("toggle_button", "music", "sounds")]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -330.0
+offset_top = -184.0
+grow_horizontal = 0
+grow_vertical = 0
+color = Color(0, 0, 0, 1)
+script = ExtResource("18_b3802")
+toggle_button = NodePath("Button")
+music = NodePath("VBoxContainer/Music")
+sounds = NodePath("VBoxContainer/Sounds")
+
+[node name="Fill" type="ColorRect" parent="CanvasLayer/Control/Settings" unique_id=1503919589]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 11.0
+offset_top = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.54901963, 0.36862746, 0.34509805, 1)
+
+[node name="Button" type="Button" parent="CanvasLayer/Control/Settings" unique_id=57584590]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -102.0
+offset_top = -99.0
+offset_right = -12.0
+offset_bottom = -13.0
+grow_vertical = 0
+theme = ExtResource("19_hibaj")
+theme_override_constants/icon_max_width = 40
+icon = ExtResource("19_fevyy")
+icon_alignment = 1
+
+[node name="Button2" type="Button" parent="CanvasLayer/Control/Settings" unique_id=2086278929]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -208.0
+offset_top = -99.0
+offset_right = -118.0
+offset_bottom = -13.0
+grow_vertical = 0
+theme = ExtResource("19_hibaj")
+theme_override_constants/icon_max_width = 46
+icon = ExtResource("21_pdsj5")
+icon_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control/Settings" unique_id=754162604]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 27.0
+offset_top = 24.0
+offset_right = -22.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="CanvasLayer/Control/Settings/VBoxContainer" unique_id=71055966]
+self_modulate = Color(1, 0.96862745, 0.972549, 1)
+layout_mode = 2
+theme = ExtResource("19_hibaj")
+theme_override_fonts/font = ExtResource("15_wsu2k")
+theme_override_font_sizes/font_size = 32
+text = "Settings"
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/Settings/VBoxContainer" unique_id=530951175]
+self_modulate = Color(1, 0.96862745, 0.972549, 1)
+layout_mode = 2
+theme = ExtResource("19_hibaj")
+theme_override_fonts/font = ExtResource("15_wsu2k")
+text = "Music volume"
+
+[node name="Music" type="HSlider" parent="CanvasLayer/Control/Settings/VBoxContainer" unique_id=1744094952]
+layout_mode = 2
+theme = ExtResource("19_hibaj")
+max_value = 1.0
+step = 0.025
+value = 0.5
+
+[node name="Label2" type="Label" parent="CanvasLayer/Control/Settings/VBoxContainer" unique_id=1466847401]
+self_modulate = Color(1, 0.96862745, 0.972549, 1)
+layout_mode = 2
+theme = ExtResource("19_hibaj")
+theme_override_fonts/font = ExtResource("15_wsu2k")
+text = "Sound effect volume"
+
+[node name="Sounds" type="HSlider" parent="CanvasLayer/Control/Settings/VBoxContainer" unique_id=1635588939]
+layout_mode = 2
+theme = ExtResource("19_hibaj")
+max_value = 1.0
+step = 0.025
+value = 0.5
+
+[connection signal="pressed" from="CanvasLayer/Control/Settings/Button2" to="CanvasLayer/Control/Settings" method="toggle_fullscreen"]

@@ -9,6 +9,8 @@ class_name Main extends Node2D
 @export var goal_score_label: RichTextLabel
 @export var round_label: RichTextLabel
 @export var name_label: RichTextLabel
+@export var buttons: Array[Button]
+@export var menu: OptionsMenu
 
 var dudes: Array[Dude] = []
 var spots: Array[Vector2] = []
