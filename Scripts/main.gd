@@ -7,6 +7,8 @@ class_name Main extends Node2D
 @export var multi_label: RichTextLabel
 @export var score_label: RichTextLabel
 @export var goal_score_label: RichTextLabel
+@export var round_label: RichTextLabel
+@export var name_label: RichTextLabel
 
 var dudes: Array[Dude] = []
 var spots: Array[Vector2] = []
@@ -70,6 +72,7 @@ func next_level():
 	kicker.line.show()
 	spots.clear()
 	for d in dudes: d.touched = false
+	round_label.text = " Round %d" % [(level + 1)]
 	await get_tree().create_timer(0.5).timeout
 	score = 100 * (level + 1) * multi
 

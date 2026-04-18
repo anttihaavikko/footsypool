@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://brpgseb06rh2n" path="res://_Starter/Scenes/Effects/pop.tscn" id="13_fdnlq"]
 [ext_resource type="FontFile" uid="uid://db8vhjshhrvdi" path="res://Misc/norwester.otf" id="15_wsu2k"]
 [ext_resource type="Texture2D" uid="uid://bsjfitod7jr6a" path="res://Sprites/stripes.png" id="16_k12tt"]
+[ext_resource type="Texture2D" uid="uid://dryefur1nhn0i" path="res://Sprites/decos.png" id="17_h1bgf"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_8gbba"]
 
@@ -111,12 +112,32 @@ position = Vector2(74.99999, 728.99994)
 scale = Vector2(0.23657721, 0.23534954)
 texture = ExtResource("16_k12tt")
 
+[node name="Stripes Left2" type="Sprite2D" parent="." unique_id=1534753849]
+self_modulate = Color(0, 0, 0, 0.2)
+position = Vector2(-121.00001, 828.99994)
+scale = Vector2(0.23657721, 0.23534954)
+texture = ExtResource("16_k12tt")
+
 [node name="Stripes Right" type="Sprite2D" parent="." unique_id=1504214409]
 self_modulate = Color(0, 0, 0, 0.2)
 position = Vector2(1846.9999, 697.99994)
 scale = Vector2(0.23657721, 0.23534954)
 texture = ExtResource("16_k12tt")
 flip_h = true
+
+[node name="Stripes Right2" type="Sprite2D" parent="." unique_id=384523280]
+self_modulate = Color(0, 0, 0, 0.2)
+position = Vector2(2025.9999, 711)
+scale = Vector2(0.23490581, 0.23368679)
+texture = ExtResource("16_k12tt")
+flip_h = true
+
+[node name="Decos" type="Sprite2D" parent="." unique_id=1249309810]
+visible = false
+self_modulate = Color(1, 1, 1, 0.18431373)
+position = Vector2(921, 544.00006)
+scale = Vector2(0.9472575, 0.9472575)
+texture = ExtResource("17_h1bgf")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=661814448]
 position = Vector2(961, 539)
@@ -162,7 +183,7 @@ cursor = NodePath("../Cursor")
 cursor_ring = NodePath("../Cursor/Spot")
 cursor_cross = NodePath("../Cursor/Cross")
 
-[node name="Main" type="Node2D" parent="." unique_id=1427521217 node_paths=PackedStringArray("kicker", "ball", "cam", "multi_label", "score_label", "goal_score_label")]
+[node name="Main" type="Node2D" parent="." unique_id=1427521217 node_paths=PackedStringArray("kicker", "ball", "cam", "multi_label", "score_label", "goal_score_label", "round_label", "name_label")]
 position = Vector2(966, 935)
 script = ExtResource("1_21xkr")
 kicker = NodePath("../Kicker")
@@ -172,6 +193,8 @@ cam = NodePath("../Camera2D")
 multi_label = NodePath("../CanvasLayer/Multi")
 score_label = NodePath("../CanvasLayer/Score")
 goal_score_label = NodePath("../Goal Score")
+round_label = NodePath("../CanvasLayer/Round")
+name_label = NodePath("../CanvasLayer/Name")
 
 [node name="Ball" type="Node2D" parent="." unique_id=5689709 node_paths=PackedStringArray("kicker", "main", "sprite")]
 position = Vector2(966, 935)
@@ -251,3 +274,23 @@ theme_override_fonts/normal_font = ExtResource("15_wsu2k")
 theme_override_font_sizes/normal_font_size = 60
 text = "x1 "
 horizontal_alignment = 2
+
+[node name="Name" type="RichTextLabel" parent="CanvasLayer" unique_id=395377127]
+offset_left = 1.0
+offset_top = 4.0
+offset_right = 621.0
+offset_bottom = 129.0
+theme_override_constants/outline_size = 24
+theme_override_fonts/normal_font = ExtResource("15_wsu2k")
+theme_override_font_sizes/normal_font_size = 60
+text = " Antti"
+
+[node name="Round" type="RichTextLabel" parent="CanvasLayer" unique_id=918857629]
+offset_left = 10.0
+offset_top = 77.0
+offset_right = 630.0
+offset_bottom = 202.0
+theme_override_constants/outline_size = 24
+theme_override_fonts/normal_font = ExtResource("15_wsu2k")
+theme_override_font_sizes/normal_font_size = 40
+text = " Round 1"
