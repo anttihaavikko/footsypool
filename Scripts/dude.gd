@@ -10,6 +10,7 @@ class_name Dude extends Node2D
 @export var brow: Control
 
 var score := 1
+var touched := false
 
 signal moved
 
@@ -43,7 +44,7 @@ func set_number(num: int):
 func kick(left: bool):
 	anim.play("kick_left" if left else "kick_right")
 	await anim.animation_finished
-	anim.play("idle")
+	reset()
 
 func kick_after(left: bool, delay: float):
 	await get_tree().create_timer(delay).timeout
@@ -53,5 +54,11 @@ func hop():
 	anim.speed_scale = 2 * get_anim_speed()
 	anim.play("hop")
 	await anim.animation_finished
+	reset()
+
+func raise():
+	anim.play(["raise_left", "raise_right"].pick_random())
+
+func reset():
 	anim.speed_scale = get_anim_speed()
 	anim.play("idle")

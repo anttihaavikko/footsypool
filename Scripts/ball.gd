@@ -28,11 +28,20 @@ func bounce(dir: Vector2):
 		await get_tree().create_timer(duration).timeout
 		if caught:
 			main.cam.shake(3, 0.1)
+			result.catcher.hop()
 			if result.catcher.player:
-				main.add_score(roundi(pow(result.catcher.score, 2) * 10), pos)
-				result.catcher.hop()
+				if result.catcher.touched:
+					main.bad("DOUBLE TOUCH!", pos)
+					main.reset_multi()
+				else:
+					main.add_score(roundi(pow(result.catcher.score, 2) * 10), pos)
 				kicker.current = result.catcher
 				kicker.enable_kick()
+				result.catcher.touched = true
+				main.raise_hands()
+			else:
+				main.bad("LOST THE BALL!", pos)
+				main.reset_multi()
 			return
 		if result.goal:
 			Effects.singleton.pop("[wave][font_size=90]GOAL!", pos)

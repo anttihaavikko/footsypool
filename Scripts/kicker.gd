@@ -55,6 +55,11 @@ func pass_ball():
 	get_tree().create_tween().tween_property(ball, "position", current.global_position, 0.3).set_trans(Tween.TRANS_BOUNCE)
 	await get_tree().create_timer(0.3 * 0.5).timeout
 	current.hop()
+	current.touched = true
+	if current.player:
+		main.raise_hands()
+	else:
+		main.bad("LOST THE BALL!", current.global_position + Vector2.UP * 50)
 
 func enable_kick():
 	if current and not current.player:
@@ -82,6 +87,7 @@ func _input(event: InputEvent) -> void:
 		if kicking:
 			kicking = false
 			line.hide()
+			main.lower_hands()
 			var d := get_dir()
 			if current:
 				current.kick(d.x < 0)

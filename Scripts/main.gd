@@ -10,7 +10,8 @@ class_name Main extends Node2D
 
 var dudes: Array[Dude] = []
 var spots: Array[Vector2] = []
-var count := 0
+var player_count := 0
+var enemy_count := 0
 var multi := 1
 var score := 100
 var level := 0
@@ -30,15 +31,17 @@ func _process(_delta: float) -> void:
 	goal_score_label.text = Utils.as_score(shown_score)
 
 func add_dude(player: bool, pos: Vector2):
-	if player: count += 1
+	if player: player_count += 1
+	else: enemy_count += 1
 	var dude := dude_prefab.instantiate() as Dude
 	dudes.push_back(dude)
 	add_child(dude)
-	dude.position = Vector2(0, 300) if player else Vector2(0, -1000)
+	var offset = randf_range(-200, 200)
+	dude.position = Vector2(offset, 300) if player else Vector2(offset, -1000)
 	dude.move_to(pos)
 	dude.player = player
 	if not player: dude.make_enemy()
-	dude.set_number(count)
+	dude.set_number(player_count if player else enemy_count)
 
 func get_closest(pos: Vector2) -> Dude:
 	var sorted := dudes.duplicate()
@@ -55,13 +58,17 @@ func next_level():
 	kicker.line.hide()
 	await get_tree().create_timer(0.5).timeout
 	# ball.global_position = global_position
-	if spots.size() > 0:
-		add_dude(false, spots.pick_random())
+	for amt in floori((level + 1.0) / 5) + 1:
+		if spots.size() > 0:
+			var spot := spots.pick_random() as Vector2
+			add_dude(false, spot)
+			spots.remove_at(spots.find(spot))
 	add_dude(true, get_start_pos())
 	await dudes.back().moved
 	kicker.placing = true
 	kicker.line.show()
 	spots.clear()
+	for d in dudes: d.touched = false
 	await get_tree().create_timer(0.5).timeout
 	score = 100 * (level + 1) * multi
 
@@ -75,5 +82,21 @@ func pop_multi(pos: Vector2):
 
 func add_score(amount: int, pos: Vector2):
 	score += amount * multi
-	Effects.singleton.pop("[wave][font_size=60]+%s[/font_size][/wave]" % [Utils.as_score(amount * multi)], pos)
+	Effects.singleton.pop("[wave][font_size=80]+%s[/font_size][/wave]" % [Utils.as_score(amount * multi)], pos)
 	goal_score_label.text = Utils.as_score(score)
+
+func bad(text: String, pos: Vector2):
+	Effects.singleton.pop("[wave][font_size=40][color=#FFA69E]%s" % [text], pos)
+
+func raise_hands():
+	for d in dudes:
+		if d.player and not d.touched:
+			d.raise()
+
+func lower_hands():
+	for d in dudes:
+		d.reset()
+
+func reset_multi():
+	multi = 1
+	multi_label.text = "x1 "
