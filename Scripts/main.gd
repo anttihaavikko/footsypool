@@ -6,6 +6,7 @@ class_name Main extends Node2D
 
 var dudes: Array[Dude] = []
 var spots: Array[Vector2] = []
+var count := 0
 
 func _ready() -> void:
 	kicker.line.hide()
@@ -15,13 +16,15 @@ func _ready() -> void:
 	kicker.placing = true
 
 func add_dude(player: bool, pos: Vector2):
+	if player: count += 1
 	var dude := dude_prefab.instantiate() as Dude
 	dudes.push_back(dude)
 	add_child(dude)
 	dude.position = Vector2(0, 300) if player else Vector2(0, -1000)
 	dude.move_to(pos)
 	dude.player = player
-	if not player: dude.modulate = Color.html("#FF7E6B")
+	if not player: dude.make_enemy()
+	dude.set_number(count)
 
 func get_closest(pos: Vector2) -> Dude:
 	var sorted := dudes.duplicate()

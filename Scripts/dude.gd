@@ -3,6 +3,13 @@ class_name Dude extends Node2D
 @export var body: StaticBody2D
 @export var player: bool
 @export var anim: AnimationPlayer
+@export var spot: Sprite2D
+@export var number: Label
+@export var enemy_colors: Array[Color]
+@export var sprite: Sprite2D
+@export var brow: Control
+
+var score := 1
 
 signal moved
 
@@ -19,3 +26,13 @@ func move_to(pos: Vector2):
 
 func toggle_collision(state: bool):
 	body.process_mode = Node.PROCESS_MODE_INHERIT if state else Node.PROCESS_MODE_DISABLED
+
+func make_enemy():
+	spot.self_modulate = Color.WHITE
+	number.self_modulate = enemy_colors[0]
+	sprite.self_modulate = enemy_colors[0]
+	brow.show()
+
+func set_number(num: int):
+	score = num
+	number.text = str(num)
