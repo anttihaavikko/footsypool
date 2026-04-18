@@ -16,9 +16,10 @@ func bounce(dir: Vector2):
 	if result.has("position"):
 		var caught: bool = result.catcher and (bounces > 1 or not result.catcher.player)
 		var duration := 0.3
-		if result.catcher and not caught:
-			result.catcher.kick_after(dir.x > 0, duration * 0.8)
 		var pos: Vector2 = result.catcher.global_position if caught else result.hit
+		if result.catcher and not caught:
+			main.add_score(roundi(pow(result.catcher.score, 2) * 10), pos)
+			result.catcher.kick_after(dir.x > 0, duration * 0.8)
 		var spot := (pos + global_position) * 0.5
 		if kicker.is_inside(spot):
 			main.spots.push_back(spot)
@@ -28,17 +29,20 @@ func bounce(dir: Vector2):
 		if caught:
 			main.cam.shake(3, 0.1)
 			if result.catcher.player:
+				main.add_score(roundi(pow(result.catcher.score, 2) * 10), pos)
 				result.catcher.hop()
 				kicker.current = result.catcher
 				kicker.enable_kick()
 			return
 		if result.goal:
+			Effects.singleton.pop("[wave][font_size=90]GOAL!", pos)
 			main.cam.shake(20, 0.2)
 			main.next_level()
 			await get_tree().create_timer(0.3).timeout
 			kicker.current.hop()
 			return
 		if can_continue():
+			main.pop_multi(pos)
 			main.cam.shake(3, 0.1)
 			bounce(kicker.reflect(dir, result.normal))
 

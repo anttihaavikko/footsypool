@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bpt7unmea0ebm"]
 
 [ext_resource type="Script" uid="uid://rq4yr3kqg6d3" path="res://Scripts/main.gd" id="1_21xkr"]
+[ext_resource type="Script" uid="uid://calgx5smnk57" path="res://_Starter/Scripts/effects.gd" id="1_fdnlq"]
 [ext_resource type="Texture2D" uid="uid://dgg21de6mpfpc" path="res://Sprites/ball.png" id="1_jjgbg"]
 [ext_resource type="Script" uid="uid://bkpqvtdgtryx0" path="res://Scripts/kicker.gd" id="1_kry3j"]
 [ext_resource type="PackedScene" uid="uid://dtexr3xoe4sky" path="res://Scenes/dude.tscn" id="2_21xkr"]
@@ -12,6 +13,8 @@
 [ext_resource type="Texture2D" uid="uid://cspmmrbtbfuq6" path="res://Sprites/area.png" id="8_344ge"]
 [ext_resource type="Texture2D" uid="uid://dp643tgmgqop2" path="res://Sprites/spot_ring.png" id="10_hptm8"]
 [ext_resource type="Script" uid="uid://ova7wngb7x7i" path="res://_Starter/Scripts/camera.gd" id="12_6iyac"]
+[ext_resource type="PackedScene" uid="uid://brpgseb06rh2n" path="res://_Starter/Scenes/Effects/pop.tscn" id="13_fdnlq"]
+[ext_resource type="FontFile" uid="uid://db8vhjshhrvdi" path="res://Misc/norwester.otf" id="15_wsu2k"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_8gbba"]
 
@@ -28,6 +31,11 @@ normal = Vector2(-1, 0)
 size = Vector2(393, 89)
 
 [node name="Main" type="Node2D" unique_id=356622457]
+
+[node name="Effects" type="Node" parent="." unique_id=1633762614]
+script = ExtResource("1_fdnlq")
+effects = Array[PackedScene]([ExtResource("13_fdnlq")])
+metadata/_custom_type_script = "uid://calgx5smnk57"
 
 [node name="Edges" type="Node" parent="." unique_id=982390250]
 
@@ -140,13 +148,16 @@ cursor = NodePath("../Cursor")
 cursor_ring = NodePath("../Cursor/Spot")
 cursor_cross = NodePath("../Cursor/Cross")
 
-[node name="Main" type="Node2D" parent="." unique_id=1427521217 node_paths=PackedStringArray("kicker", "ball", "cam")]
+[node name="Main" type="Node2D" parent="." unique_id=1427521217 node_paths=PackedStringArray("kicker", "ball", "cam", "multi_label", "score_label", "goal_score_label")]
 position = Vector2(966, 935)
 script = ExtResource("1_21xkr")
 kicker = NodePath("../Kicker")
 dude_prefab = ExtResource("2_21xkr")
 ball = NodePath("../Ball")
 cam = NodePath("../Camera2D")
+multi_label = NodePath("../CanvasLayer/Multi")
+score_label = NodePath("../CanvasLayer/Score")
+goal_score_label = NodePath("../Goal Score")
 
 [node name="Ball" type="Node2D" parent="." unique_id=5689709 node_paths=PackedStringArray("kicker", "main", "sprite")]
 position = Vector2(966, 935)
@@ -164,3 +175,65 @@ texture = ExtResource("2_bo1nx")
 [node name="Ball" type="Sprite2D" parent="Ball" unique_id=1493181873]
 scale = Vector2(0.23722549, 0.23722549)
 texture = ExtResource("1_jjgbg")
+
+[node name="Goal Score Title" type="RichTextLabel" parent="." unique_id=111205664]
+offset_left = 454.0
+offset_top = -2.0
+offset_right = 1472.0
+offset_bottom = 69.0
+theme_override_constants/outline_size = 24
+theme_override_fonts/normal_font = ExtResource("15_wsu2k")
+theme_override_font_sizes/normal_font_size = 40
+bbcode_enabled = true
+text = "[wave]Score on Goal"
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Goal Score" type="RichTextLabel" parent="." unique_id=1804026375]
+offset_left = 454.0
+offset_top = -17.0
+offset_right = 1472.0
+offset_bottom = 220.0
+theme_override_constants/outline_size = 24
+theme_override_fonts/normal_font = ExtResource("15_wsu2k")
+theme_override_font_sizes/normal_font_size = 80
+bbcode_enabled = true
+text = "0"
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1760020158]
+
+[node name="Score" type="RichTextLabel" parent="CanvasLayer" unique_id=395574468]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -616.0
+offset_top = 12.0
+offset_right = 4.0
+offset_bottom = 137.0
+grow_horizontal = 0
+theme_override_constants/outline_size = 24
+theme_override_fonts/normal_font = ExtResource("15_wsu2k")
+theme_override_font_sizes/normal_font_size = 90
+text = "0 "
+horizontal_alignment = 2
+
+[node name="Multi" type="RichTextLabel" parent="CanvasLayer" unique_id=1687967620]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -625.0
+offset_top = 114.0
+offset_right = -10.0
+offset_bottom = 239.0
+grow_horizontal = 0
+theme_override_constants/outline_size = 24
+theme_override_fonts/normal_font = ExtResource("15_wsu2k")
+theme_override_font_sizes/normal_font_size = 60
+text = "x1 "
+horizontal_alignment = 2

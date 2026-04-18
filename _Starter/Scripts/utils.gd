@@ -6,3 +6,15 @@ static func distinct_array(array: Array) -> Array:
 		if not unique.has(item):
 			unique.push_back(item)
 	return unique
+
+static func as_score(num: int, separator: String = " ") -> String:
+	var text := str(num)
+	var output: Array[String] = []
+	var length = text.length()
+	for i in length:
+		var idx = i + 1
+		output.append(text[length - idx])
+		if i < length - 1 and idx % 3 == 0:
+			output.append(separator)
+	output.reverse()
+	return "".join(output)
