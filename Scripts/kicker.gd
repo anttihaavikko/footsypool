@@ -53,6 +53,8 @@ func pass_ball():
 	current = main.get_closest(ball.global_position)
 	current.toggle_collision(false)
 	get_tree().create_tween().tween_property(ball, "position", current.global_position, 0.3).set_trans(Tween.TRANS_BOUNCE)
+	await get_tree().create_timer(0.3 * 0.5).timeout
+	current.hop()
 
 func enable_kick():
 	if current and not current.player:

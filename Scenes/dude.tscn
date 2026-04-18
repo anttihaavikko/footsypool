@@ -121,6 +121,118 @@ tracks/8/keys = {
 "values": [Vector2(0.19489817, 0.19489817)]
 }
 
+[sub_resource type="Animation" id="Animation_ub2tl"]
+resource_name = "hop"
+length = 0.53333336
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.26398158, 0.46666667, 0.53333336),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -6), Vector2(0, -31.25), Vector2(0, -31.25), Vector2(0, -0.44), Vector2(0, -6)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Body/Arm Left/Target:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.23685686, 0.53333336),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-23, 15), Vector2(-26, -5.880577), Vector2(-23, 15)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Body/Arm Right/Target:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.23685686, 0.53333336),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(24, 14), Vector2(25, -8.880581), Vector2(24, 14)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Body/Torso/Face:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.21716383, 0.53333336),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-2.9120953, -44.798508), Vector2(-2.912, -56.326), Vector2(-2.9120953, -44.798508)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Body:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("LL:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.23395063, 0.46693254),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-30, 0), Vector2(-12, -23), Vector2(-30, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("RL:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.23395063, 0.46693254),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(32, 0), Vector2(16, -26), Vector2(32, 0)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Body/Torso/Spot Wrap:scale")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.23333333, 0.53333336),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(4.729851, 4.729851), Vector2(4, 5), Vector2(4.729851, 4.729851)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Body/Torso:scale")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.23228666, 0.53333336),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.19489817, 0.19489817), Vector2(0.185, 0.2), Vector2(0.19489817, 0.19489817)]
+}
+
 [sub_resource type="Animation" id="Animation_1e1ve"]
 resource_name = "idle"
 length = 0.53333336
@@ -237,7 +349,6 @@ tracks/8/keys = {
 [sub_resource type="Animation" id="Animation_i4xq5"]
 resource_name = "kick_left"
 length = 0.53333336
-loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -350,7 +461,6 @@ tracks/8/keys = {
 [sub_resource type="Animation" id="Animation_rjfuf"]
 resource_name = "kick_right"
 length = 0.53333336
-loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -552,6 +662,7 @@ tracks/6/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_m3f3w"]
 _data = {
 &"RESET": SubResource("Animation_m3f3w"),
+&"hop": SubResource("Animation_ub2tl"),
 &"idle": SubResource("Animation_1e1ve"),
 &"kick_left": SubResource("Animation_i4xq5"),
 &"kick_right": SubResource("Animation_rjfuf"),
@@ -585,7 +696,7 @@ rotation = 0.065639265
 [node name="Leg Right" type="Line2D" parent="Body" unique_id=1526076831 node_paths=PackedStringArray("target")]
 self_modulate = Color(0, 0, 0, 1)
 position = Vector2(19.567562, -17.268852)
-points = PackedVector2Array(0, 0, 12.474297, 8.330179, 12.10849, 23.325718)
+points = PackedVector2Array(0, 0, 14.187603, 4.869482, 9.804579, 19.214834)
 width = 7.0
 default_color = Color(0, 0, 0, 1)
 joint_mode = 2
@@ -600,7 +711,7 @@ metadata/_custom_type_script = "uid://d21tebxx08yd3"
 [node name="Leg Left" type="Line2D" parent="Body" unique_id=2121099654 node_paths=PackedStringArray("target")]
 self_modulate = Color(0, 0, 0, 1)
 position = Vector2(-16.432438, -17.268852)
-points = PackedVector2Array(0, 0, -12.471329, 8.334623, -13.516472, 23.298166)
+points = PackedVector2Array(0, 0, -14.0995655, 5.1188145, -10.611221, 19.707558)
 width = 7.0
 default_color = Color(0, 0, 0, 1)
 joint_mode = 2
@@ -614,7 +725,7 @@ metadata/_custom_type_script = "uid://d21tebxx08yd3"
 [node name="Arm Left" type="Line2D" parent="Body" unique_id=1196108261 node_paths=PackedStringArray("target")]
 self_modulate = Color(0, 0, 0, 1)
 position = Vector2(-22, -27.17167)
-points = PackedVector2Array(0, 0, -14.79286, 2.4842072, -22.983, 15.050894)
+points = PackedVector2Array(0, 0, -14.480167, -3.9146805, -24.059097, 7.6284637)
 width = 7.0
 default_color = Color(0, 0, 0, 1)
 joint_mode = 2
@@ -635,7 +746,7 @@ metadata/_custom_type_script = "uid://cahkyqjkmgnwc"
 [node name="Arm Right" type="Line2D" parent="Body" unique_id=905457294 node_paths=PackedStringArray("target")]
 self_modulate = Color(0, 0, 0, 1)
 position = Vector2(22, -28.171669)
-points = PackedVector2Array(0, 0, 14.866505, 1.9967499, 23.928062, 13.950333)
+points = PackedVector2Array(0, 0, 14.124596, -5.0493393, 24.353035, 5.9223957)
 width = 7.0
 default_color = Color(0, 0, 0, 1)
 joint_mode = 2

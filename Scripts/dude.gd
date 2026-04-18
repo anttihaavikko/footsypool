@@ -13,14 +13,17 @@ var score := 1
 
 signal moved
 
+func get_anim_speed() -> float:
+	return randf_range(0.9, 1.1)
+
 func move_to(pos: Vector2):
 	var speed_mod := 1.0 if player else 1.5
 	var duration := pos.distance_to(global_position) * 0.003 / speed_mod
 	get_tree().create_tween().tween_property(self, "global_position", pos, duration).set_trans(Tween.TRANS_QUAD)
 	anim.play("run")
-	anim.speed_scale = 3.5
+	anim.speed_scale = 3.5 * get_anim_speed()
 	await get_tree().create_timer(duration).timeout
-	anim.speed_scale = 1
+	anim.speed_scale = get_anim_speed()
 	anim.play("idle")
 	moved.emit()
 
@@ -39,9 +42,16 @@ func set_number(num: int):
 
 func kick(left: bool):
 	anim.play("kick_left" if left else "kick_right")
-	await get_tree().create_timer(0.3).timeout
+	await anim.animation_finished
 	anim.play("idle")
 
 func kick_after(left: bool, delay: float):
 	await get_tree().create_timer(delay).timeout
 	kick(left)
+
+func hop():
+	anim.speed_scale = 2 * get_anim_speed()
+	anim.play("hop")
+	await anim.animation_finished
+	anim.speed_scale = get_anim_speed()
+	anim.play("idle")

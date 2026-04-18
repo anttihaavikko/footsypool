@@ -28,12 +28,15 @@ func bounce(dir: Vector2):
 		if caught:
 			main.cam.shake(3, 0.1)
 			if result.catcher.player:
+				result.catcher.hop()
 				kicker.current = result.catcher
 				kicker.enable_kick()
 			return
 		if result.goal:
 			main.cam.shake(20, 0.2)
 			main.next_level()
+			await get_tree().create_timer(0.3).timeout
+			kicker.current.hop()
 			return
 		if can_continue():
 			main.cam.shake(3, 0.1)
