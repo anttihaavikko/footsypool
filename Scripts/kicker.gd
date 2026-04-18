@@ -100,6 +100,7 @@ func _input(event: InputEvent) -> void:
 			var d := get_dir()
 			if current:
 				current.kick(d.x < 0)
+				main.wait_and_shake(0.15)
 			await get_tree().create_timer(0.1).timeout
 			ball.kick(d)
 		if current:

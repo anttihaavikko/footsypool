@@ -114,3 +114,7 @@ func failed():
 		kicker.pass_ball(false)
 		await get_tree().create_timer(0.3).timeout
 		kicker.enable_kick()
+
+func wait_and_shake(delay: float):
+	await get_tree().create_timer(delay).timeout
+	cam.shake(5, 0.1)

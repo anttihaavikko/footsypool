@@ -16,6 +16,9 @@ var touched := false
 
 signal moved
 
+func _ready() -> void:
+	hairs.pick_random().show()
+
 func get_anim_speed() -> float:
 	return randf_range(0.9, 1.1)
 
@@ -35,7 +38,7 @@ func toggle_collision(state: bool):
 
 func make_enemy():
 	spot.self_modulate = Color.WHITE
-	number.self_modulate = enemy_colors[0]
+	number.self_modulate = enemy_colors[1]
 	sprite.self_modulate = enemy_colors[0]
 	brow.show()
 	for h in hairs: h.self_modulate = enemy_colors[1]
