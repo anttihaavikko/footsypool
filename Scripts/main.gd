@@ -3,6 +3,7 @@ class_name Main extends Node2D
 @export var kicker: Kicker
 @export var dude_prefab: PackedScene
 @export var ball: Ball
+@export var cam: Camera
 
 var dudes: Array[Dude] = []
 var spots: Array[Vector2] = []

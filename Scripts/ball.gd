@@ -23,13 +23,16 @@ func bounce(dir: Vector2):
 		get_tree().create_tween().tween_property(sprite, "rotation_degrees", randf_range(0, 360), 0.3).set_trans(Tween.TRANS_BOUNCE)
 		await get_tree().create_timer(0.3).timeout
 		if caught:
+			main.cam.shake(3, 0.1)
 			if result.catcher.player:
 				kicker.enable_kick()
 			return
 		if result.goal:
+			main.cam.shake(20, 0.2)
 			main.next_level()
 			return
 		if can_continue():
+			main.cam.shake(3, 0.1)
 			bounce(kicker.reflect(dir, result.normal))
 
 func can_continue() -> bool:
