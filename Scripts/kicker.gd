@@ -68,7 +68,7 @@ func pass_ball(include_enemies: bool):
 	
 	if not main.shown_kick_help:
 		main.shown_kick_help = true
-		main.show_help("Now shoot a goal!", "Bounces increase the score multiplier...")
+		main.show_help("Now (shoot) a (goal)!", "(Bounces) increase the (score) (multiplier)...")
 
 	if current.player:
 		main.raise_hands()
@@ -96,6 +96,7 @@ func _input(event: InputEvent) -> void:
 			return
 		
 		if placing:
+			main.has_moved = true
 			if not is_inside(mp):
 				return
 			main.hide_help()

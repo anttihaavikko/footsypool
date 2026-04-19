@@ -25,6 +25,7 @@ var shown_score := 0
 var has_failed := false
 var shown_kick_help := false
 var shown_opponent_help := false
+var has_moved := false
 
 func _ready() -> void:
 	kicker.line.hide()
@@ -32,6 +33,9 @@ func _ready() -> void:
 	await dudes.back().moved
 	kicker.line.show()
 	kicker.placing = true
+	await get_tree().create_timer(0.75).timeout
+	if has_moved: return
+	show_help("(Move) the (player) to the (field)!", "(Click) on the (spot) you desire...")
 
 func _process(_delta: float) -> void:
 	var diff := maxi(roundi(absi(score - shown_score) * 0.2), 5)
@@ -61,8 +65,11 @@ func get_closest(pos: Vector2, include_enemies: bool) -> Dude:
 	return sorted.front()
 
 func show_help(first: String, second: String):
-	appearers[0].show_with_text(Utils.as_wavy(first))
-	appearers[1].show_with_text(Utils.as_wavy(second))
+	appearers[0].show_with_text(Utils.as_wavy(mark(first)))
+	appearers[1].show_with_text(Utils.as_wavy(mark(second)), 0.2)
+	
+func mark(text: String):
+	return Utils.colorize(text, "#FFA69E")
 
 func next_level():
 	total_score += score
@@ -90,7 +97,7 @@ func next_level():
 	score = 100 * (level + 1) * multi
 	if not shown_opponent_help:
 		shown_opponent_help = true
-		show_help("Don't let them get the ball!", "How long can you survive and score...")
+		show_help("Don't let (them) get the (ball)!", "How long can you (survive) and (score)...")
 
 func get_start_pos() -> Vector2:
 	return global_position + Vector2.UP * 50
@@ -124,7 +131,7 @@ func reset_multi():
 func failed():
 	if has_failed:
 		await get_tree().create_timer(0.7).timeout
-		Effects.singleton.pop("[wave][font_size=80]GAME OVER", global_position)
+		appearers[2].appear()
 	else:
 		await get_tree().create_timer(0.75).timeout
 		has_failed = true

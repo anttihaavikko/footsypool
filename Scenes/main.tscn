@@ -210,7 +210,7 @@ round_label = NodePath("../CanvasLayer/Control/Round")
 name_label = NodePath("../CanvasLayer/Control/Name")
 buttons = [NodePath("../CanvasLayer/Control/Settings/Button"), NodePath("../CanvasLayer/Control/Settings/Button2")]
 menu = NodePath("../CanvasLayer/Control/Settings")
-appearers = [NodePath("../CanvasLayer/Control/Place Help"), NodePath("../CanvasLayer/Control/Place Help Sub")]
+appearers = [NodePath("../CanvasLayer/Control/Place Help"), NodePath("../CanvasLayer/Control/Place Help Sub"), NodePath("../CanvasLayer/Control/Game Over")]
 
 [node name="Ball" type="Node2D" parent="." unique_id=5689709 node_paths=PackedStringArray("kicker", "main", "sprite")]
 position = Vector2(966, 935)
@@ -451,7 +451,6 @@ text = "[wave]Move the player to the field!"
 horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("22_gt3je")
-appear_after = 0.75
 center_pivot = true
 
 [node name="Place Help Sub" type="RichTextLabel" parent="CanvasLayer/Control" unique_id=1566872777]
@@ -467,15 +466,38 @@ grow_vertical = 2
 pivot_offset = Vector2(960, 69)
 pivot_offset_ratio = Vector2(0.5, 0.5)
 theme = ExtResource("19_hibaj")
-theme_override_constants/outline_size = 24
+theme_override_constants/outline_size = 20
 theme_override_fonts/normal_font = ExtResource("15_wsu2k")
-theme_override_font_sizes/normal_font_size = 45
+theme_override_font_sizes/normal_font_size = 40
 bbcode_enabled = true
 text = "[wave]Click on the spot you desire..."
 horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("22_gt3je")
-appear_after = 0.9
+center_pivot = true
+
+[node name="Game Over" type="RichTextLabel" parent="CanvasLayer/Control" unique_id=327226821]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -104.0
+offset_right = 1.0
+offset_bottom = 51.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(963, 86)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme = ExtResource("19_hibaj")
+theme_override_constants/outline_size = 32
+theme_override_fonts/normal_font = ExtResource("15_wsu2k")
+theme_override_font_sizes/normal_font_size = 128
+bbcode_enabled = true
+text = "[wave]GAME OVER"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("22_gt3je")
 center_pivot = true
 
 [node name="Blinders" parent="." unique_id=843717358 instance=ExtResource("22_ee4r6")]
