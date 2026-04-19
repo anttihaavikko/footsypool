@@ -1082,7 +1082,7 @@ rotation = 0.065639265
 [node name="Leg Right" type="Line2D" parent="Body" unique_id=1526076831 node_paths=PackedStringArray("target")]
 self_modulate = Color(0, 0, 0, 1)
 position = Vector2(19.567562, -17.268852)
-points = PackedVector2Array(0, 0, 13.292282, 6.9509125, 15.516136, 21.785145)
+points = PackedVector2Array(0, 0, 13.230621, 7.0675774, 11.341873, 21.948187)
 width = 7.0
 width_curve = SubResource("Curve_ix1ld")
 default_color = Color(0, 0, 0, 1)
@@ -1098,7 +1098,7 @@ metadata/_custom_type_script = "uid://d21tebxx08yd3"
 [node name="Leg Left" type="Line2D" parent="Body" unique_id=2121099654 node_paths=PackedStringArray("target")]
 self_modulate = Color(0, 0, 0, 1)
 position = Vector2(-16.432438, -17.268852)
-points = PackedVector2Array(0, 0, -13.017706, 7.452469, -16.946657, 21.928772)
+points = PackedVector2Array(0, 0, -14.916902, 1.5767288, -17.73565, 16.309504)
 width = 7.0
 width_curve = SubResource("Curve_ix1ld")
 default_color = Color(0, 0, 0, 1)
@@ -1113,7 +1113,7 @@ metadata/_custom_type_script = "uid://d21tebxx08yd3"
 [node name="Arm Left" type="Line2D" parent="Body" unique_id=1196108261 node_paths=PackedStringArray("target")]
 self_modulate = Color(0, 0, 0, 1)
 position = Vector2(-22, -27.17167)
-points = PackedVector2Array(0, 0, -14.92536, -1.4945488, -21.754599, 11.860657)
+points = PackedVector2Array(0, 0, -14.928432, 1.46352, -23.934353, 13.45908)
 width = 7.0
 width_curve = SubResource("Curve_ix1ld")
 default_color = Color(0, 0, 0, 1)
@@ -1135,7 +1135,7 @@ metadata/_custom_type_script = "uid://cahkyqjkmgnwc"
 [node name="Arm Right" type="Line2D" parent="Body" unique_id=905457294 node_paths=PackedStringArray("target")]
 self_modulate = Color(0, 0, 0, 1)
 position = Vector2(22, -28.171669)
-points = PackedVector2Array(0, 0, 14.826815, -2.2727852, 22.261957, 10.754826)
+points = PackedVector2Array(0, 0, 14.679701, 3.0832424, 23.030027, 15.544064)
 width = 7.0
 width_curve = SubResource("Curve_ix1ld")
 default_color = Color(0, 0, 0, 1)
