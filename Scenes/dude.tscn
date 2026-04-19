@@ -19,6 +19,10 @@
 [ext_resource type="Texture2D" uid="uid://bkoko0l7rs7ej" path="res://Sprites/hair5.png" id="15_6hqwx"]
 [ext_resource type="Texture2D" uid="uid://crqwtmr1bs3ar" path="res://Sprites/hair6.png" id="16_fgw7f"]
 [ext_resource type="Texture2D" uid="uid://dpod0n5byluhv" path="res://Sprites/hair7.png" id="17_ix1ld"]
+[ext_resource type="Texture2D" uid="uid://c6weqyydhiecc" path="res://Sprites/cap.png" id="19_2hl5x"]
+[ext_resource type="Texture2D" uid="uid://bgkksg5qd6bf" path="res://Sprites/hair-strand.png" id="20_wo7fb"]
+[ext_resource type="Texture2D" uid="uid://ch75dv84rg7hm" path="res://Sprites/hair8.png" id="21_183wy"]
+[ext_resource type="Texture2D" uid="uid://c3pjf2bmsans" path="res://Sprites/hair9.png" id="22_cv7qn"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2hl5x"]
 shader = ExtResource("3_tuggm")
@@ -1037,7 +1041,7 @@ _data = {
 [sub_resource type="CircleShape2D" id="CircleShape2D_ee6w5"]
 radius = 33.01515
 
-[node name="Dude" type="Node2D" unique_id=470400149 node_paths=PackedStringArray("body", "anim", "spot", "number", "sprite", "brow", "hairs", "catch_ring")]
+[node name="Dude" type="Node2D" unique_id=470400149 node_paths=PackedStringArray("body", "anim", "spot", "number", "sprite", "brow", "hairs", "catch_ring", "extra_hairs")]
 self_modulate = Color(1, 0.49411765, 0.41960785, 1)
 script = ExtResource("1_3qfnf")
 body = NodePath("StaticBody2D")
@@ -1047,8 +1051,9 @@ number = NodePath("Body/Torso/Spot Wrap/Number")
 enemy_colors = Array[Color]([Color(1, 0.6509804, 0.61960787, 1), Color(0.54901963, 0.36862746, 0.34509805, 1)])
 sprite = NodePath("Body/Torso")
 brow = NodePath("Body/Torso/Face/Brow")
-hairs = [NodePath("Body/Torso/Hair1"), NodePath("Body/Torso/Hair2"), NodePath("Body/Torso/Hair3"), NodePath("Body/Torso/Hair4"), NodePath("Body/Torso/Hair5"), NodePath("Body/Torso/Hair6"), NodePath("Body/Torso/Hair7")]
+hairs = [NodePath("Body/Torso/Hair1"), NodePath("Body/Torso/Hair2"), NodePath("Body/Torso/Hair3"), NodePath("Body/Torso/Hair4"), NodePath("Body/Torso/Hair5"), NodePath("Body/Torso/Hair6"), NodePath("Body/Torso/Hair7"), NodePath("Body/Torso/Hair8"), NodePath("Body/Torso/Hair9"), NodePath("Body/Torso/Hair10")]
 catch_ring = NodePath("Ring")
+extra_hairs = [NodePath("Body/Torso/Hair8/Strand1"), NodePath("Body/Torso/Hair8/Strand2")]
 
 [node name="Shadow" type="Sprite2D" parent="." unique_id=1347818289]
 self_modulate = Color(0, 0, 0, 0.23529412)
@@ -1235,6 +1240,45 @@ material = SubResource("ShaderMaterial_ub2tl")
 position = Vector2(6.7281394e-06, -123.50395)
 scale = Vector2(0.98832667, 0.98832667)
 texture = ExtResource("17_ix1ld")
+
+[node name="Hair8" type="Sprite2D" parent="Body/Torso" unique_id=2133037926]
+visible = false
+self_modulate = Color(1, 0.6509804, 0.61960787, 1)
+material = SubResource("ShaderMaterial_ub2tl")
+position = Vector2(0.94704926, -153.99982)
+scale = Vector2(0.98832667, 0.98832667)
+texture = ExtResource("19_2hl5x")
+
+[node name="Strand1" type="Sprite2D" parent="Body/Torso/Hair8" unique_id=1595444762]
+self_modulate = Color(1, 0.6509804, 0.61960787, 1)
+material = SubResource("ShaderMaterial_ub2tl")
+position = Vector2(-118.92336, 104.38012)
+rotation = -2.2940485
+texture = ExtResource("20_wo7fb")
+
+[node name="Strand2" type="Sprite2D" parent="Body/Torso/Hair8" unique_id=1670771886]
+self_modulate = Color(1, 0.6509804, 0.61960787, 1)
+material = SubResource("ShaderMaterial_ub2tl")
+position = Vector2(109.45166, 92.942184)
+rotation = -4.1221113
+texture = ExtResource("20_wo7fb")
+flip_h = true
+
+[node name="Hair9" type="Sprite2D" parent="Body/Torso" unique_id=1755128637]
+visible = false
+self_modulate = Color(1, 0.6509804, 0.61960787, 1)
+material = SubResource("ShaderMaterial_ub2tl")
+position = Vector2(-4.2548776, -169.36859)
+scale = Vector2(0.9883267, 0.9883267)
+texture = ExtResource("21_183wy")
+
+[node name="Hair10" type="Sprite2D" parent="Body/Torso" unique_id=1936479077]
+visible = false
+self_modulate = Color(1, 0.6509804, 0.61960787, 1)
+material = SubResource("ShaderMaterial_ub2tl")
+position = Vector2(-4.18378, -153.9761)
+scale = Vector2(0.9883267, 0.9883267)
+texture = ExtResource("22_cv7qn")
 
 [node name="RL" type="Node2D" parent="." unique_id=2113312213]
 position = Vector2(32, 0)
