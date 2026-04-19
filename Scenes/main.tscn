@@ -6,8 +6,10 @@
 [ext_resource type="Script" uid="uid://bkpqvtdgtryx0" path="res://Scripts/kicker.gd" id="1_kry3j"]
 [ext_resource type="PackedScene" uid="uid://dtexr3xoe4sky" path="res://Scenes/dude.tscn" id="2_21xkr"]
 [ext_resource type="Texture2D" uid="uid://cijvrkcbnjaal" path="res://_Starter/Sprites/circle.png" id="2_bo1nx"]
+[ext_resource type="Script" path="res://_Starter/Scripts/sound_effects.gd" id="3_3pmx8"]
 [ext_resource type="Script" uid="uid://bnlyvi44xpv4y" path="res://Scripts/ball.gd" id="3_jjvhh"]
 [ext_resource type="Texture2D" uid="uid://dg0vam738aq31" path="res://Sprites/dashed.svg" id="3_ynf5e"]
+[ext_resource type="PackedScene" uid="uid://p0a0dayjvrf" path="res://_Starter/Scenes/sound.tscn" id="4_u50mg"]
 [ext_resource type="Texture2D" uid="uid://nb5gcduaaq4o" path="res://Sprites/cross.png" id="5_d1ilt"]
 [ext_resource type="Script" uid="uid://b0fr17vp8abvx" path="res://_Starter/Scripts/dev_restart.gd" id="7_6bp64"]
 [ext_resource type="Texture2D" uid="uid://cspmmrbtbfuq6" path="res://Sprites/area.png" id="8_344ge"]
@@ -22,6 +24,7 @@
 [ext_resource type="Theme" uid="uid://dcgt6p5ro22q2" path="res://_Starter/Themes/theme.tres" id="19_hibaj"]
 [ext_resource type="Texture2D" uid="uid://cnwp67b5haw7c" path="res://_Starter/Sprites/fullscreen.png" id="21_pdsj5"]
 [ext_resource type="PackedScene" uid="uid://b8agfuem7q6wk" path="res://_Starter/Scenes/blinders.tscn" id="22_ee4r6"]
+[ext_resource type="Script" uid="uid://dkwkobpcq5j4v" path="res://_Starter/Scripts/appearer.gd" id="22_gt3je"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_8gbba"]
 
@@ -43,6 +46,10 @@ size = Vector2(393, 89)
 script = ExtResource("1_fdnlq")
 effects = Array[PackedScene]([ExtResource("13_fdnlq")])
 metadata/_custom_type_script = "uid://calgx5smnk57"
+
+[node name="SoundEffects" type="Node" parent="." unique_id=1257381533]
+script = ExtResource("3_3pmx8")
+prefab = ExtResource("4_u50mg")
 
 [node name="DevRestart" type="Node" parent="." unique_id=1021196349]
 script = ExtResource("7_6bp64")
@@ -189,7 +196,7 @@ cursor = NodePath("../Cursor")
 cursor_ring = NodePath("../Cursor/Spot")
 cursor_cross = NodePath("../Cursor/Cross")
 
-[node name="Main" type="Node2D" parent="." unique_id=1427521217 node_paths=PackedStringArray("kicker", "ball", "cam", "multi_label", "score_label", "goal_score_label", "round_label", "name_label", "buttons", "menu")]
+[node name="Main" type="Node2D" parent="." unique_id=1427521217 node_paths=PackedStringArray("kicker", "ball", "cam", "multi_label", "score_label", "goal_score_label", "round_label", "name_label", "buttons", "menu", "appearers")]
 position = Vector2(966, 935)
 script = ExtResource("1_21xkr")
 kicker = NodePath("../Kicker")
@@ -203,6 +210,7 @@ round_label = NodePath("../CanvasLayer/Control/Round")
 name_label = NodePath("../CanvasLayer/Control/Name")
 buttons = [NodePath("../CanvasLayer/Control/Settings/Button"), NodePath("../CanvasLayer/Control/Settings/Button2")]
 menu = NodePath("../CanvasLayer/Control/Settings")
+appearers = [NodePath("../CanvasLayer/Control/Place Help"), NodePath("../CanvasLayer/Control/Place Help Sub")]
 
 [node name="Ball" type="Node2D" parent="." unique_id=5689709 node_paths=PackedStringArray("kicker", "main", "sprite")]
 position = Vector2(966, 935)
@@ -421,6 +429,54 @@ theme = ExtResource("19_hibaj")
 max_value = 1.0
 step = 0.025
 value = 0.5
+
+[node name="Place Help" type="RichTextLabel" parent="CanvasLayer/Control" unique_id=1024040807]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -44.0
+offset_bottom = 111.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(963, 86)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme = ExtResource("19_hibaj")
+theme_override_constants/outline_size = 24
+theme_override_fonts/normal_font = ExtResource("15_wsu2k")
+theme_override_font_sizes/normal_font_size = 60
+bbcode_enabled = true
+text = "[wave]Move the player to the field!"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("22_gt3je")
+appear_after = 0.75
+center_pivot = true
+
+[node name="Place Help Sub" type="RichTextLabel" parent="CanvasLayer/Control" unique_id=1566872777]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = 33.0
+offset_bottom = 170.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(960, 69)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme = ExtResource("19_hibaj")
+theme_override_constants/outline_size = 24
+theme_override_fonts/normal_font = ExtResource("15_wsu2k")
+theme_override_font_sizes/normal_font_size = 45
+bbcode_enabled = true
+text = "[wave]Click on the spot you desire..."
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("22_gt3je")
+appear_after = 0.9
+center_pivot = true
 
 [node name="Blinders" parent="." unique_id=843717358 instance=ExtResource("22_ee4r6")]
 

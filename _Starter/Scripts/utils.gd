@@ -18,3 +18,6 @@ static func as_score(num: int, separator: String = " ") -> String:
 			output.append(separator)
 	output.reverse()
 	return "".join(output)
+
+static func as_wavy(text: String):
+	return "[wave]%s[/wave]" % [text]

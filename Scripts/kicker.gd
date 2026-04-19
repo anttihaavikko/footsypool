@@ -65,6 +65,11 @@ func pass_ball(include_enemies: bool):
 	line.show()
 	current.hop()
 	current.touched = true
+	
+	if not main.shown_kick_help:
+		main.shown_kick_help = true
+		main.show_help("Now shoot a goal!", "Bounces increase the score multiplier...")
+
 	if current.player:
 		main.raise_hands()
 	else:
@@ -93,6 +98,7 @@ func _input(event: InputEvent) -> void:
 		if placing:
 			if not is_inside(mp):
 				return
+			main.hide_help()
 			placing = false
 			main.dudes.back().move_to(mp)
 			get_tree().create_tween().tween_property(ball, "position", main.global_position, 0.3).set_trans(Tween.TRANS_BOUNCE)
@@ -102,6 +108,7 @@ func _input(event: InputEvent) -> void:
 			enable_kick()
 			return
 		if kicking:
+			main.hide_help()
 			kicking = false
 			line.hide()
 			main.lower_hands()

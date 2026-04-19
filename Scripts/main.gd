@@ -11,6 +11,7 @@ class_name Main extends Node2D
 @export var name_label: RichTextLabel
 @export var buttons: Array[Button]
 @export var menu: OptionsMenu
+@export var appearers: Array[Appearer]
 
 var dudes: Array[Dude] = []
 var spots: Array[Vector2] = []
@@ -22,6 +23,8 @@ var level := 0
 var total_score := 0
 var shown_score := 0
 var has_failed := false
+var shown_kick_help := false
+var shown_opponent_help := false
 
 func _ready() -> void:
 	kicker.line.hide()
@@ -34,6 +37,10 @@ func _process(_delta: float) -> void:
 	var diff := maxi(roundi(absi(score - shown_score) * 0.2), 5)
 	shown_score = roundi(move_toward(shown_score, score, diff))
 	goal_score_label.text = Utils.as_score(shown_score)
+
+func hide_help():
+	appearers[0].disappear(0.15)
+	appearers[1].disappear()
 
 func add_dude(player: bool, pos: Vector2):
 	if player: player_count += 1
@@ -52,6 +59,10 @@ func get_closest(pos: Vector2, include_enemies: bool) -> Dude:
 	var sorted := dudes.filter(func(d: Dude): return d.player or include_enemies).duplicate()
 	sorted.sort_custom(func(a: Dude, b: Dude): return pos.distance_to(a.global_position) < pos.distance_to(b.global_position))
 	return sorted.front()
+
+func show_help(first: String, second: String):
+	appearers[0].show_with_text(Utils.as_wavy(first))
+	appearers[1].show_with_text(Utils.as_wavy(second))
 
 func next_level():
 	total_score += score
@@ -77,6 +88,9 @@ func next_level():
 	round_label.text = " Round %d" % [(level + 1)]
 	await get_tree().create_timer(0.5).timeout
 	score = 100 * (level + 1) * multi
+	if not shown_opponent_help:
+		shown_opponent_help = true
+		show_help("Don't let them get the ball!", "How long can you survive and score...")
 
 func get_start_pos() -> Vector2:
 	return global_position + Vector2.UP * 50
