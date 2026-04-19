@@ -8,7 +8,7 @@ class_name Main extends Node2D
 @export var score_label: RichTextLabel
 @export var goal_score_label: RichTextLabel
 @export var round_label: RichTextLabel
-@export var name_label: RichTextLabel
+@export var name_label: LineEdit
 @export var buttons: Array[Button]
 @export var menu: OptionsMenu
 @export var appearers: Array[Appearer]
@@ -16,6 +16,8 @@ class_name Main extends Node2D
 @export var burst: Burst
 @export var hide_on_start: Array[Node]
 @export var start_stuff: Array[Appearer]
+@export var leaderboards: Leaderboards
+@export var rename_help: Node2D
 
 var dudes: Array[Dude] = []
 var spots: Array[Vector2] = []
@@ -33,12 +35,31 @@ var has_moved := false
 var started := false
 
 func _ready() -> void:
+	name_label.focus_entered.connect(input_focused)
+	name_label.focus_exited.connect(change_name)
+	name_label.text_changed.connect(text_changed)
 	for hh in hide_on_start: hh.hide()
 	kicker.line.hide()
 	add_dude(true, get_start_pos())
 	await dudes.back().moved
+
+func text_changed(content: String):
+	var regex = RegEx.new()
+	regex.compile("[^A-Za-z0-9]")
+	name_label.text = regex.sub(content, "", true)
+	name_label.caret_column = len(name_label.text)
+	
+func input_focused():
+	name_label.clear()
+	rename_help.hide()
+	
+func change_name():
+	if name_label.text.is_empty(): name_label.text = "Anon"
+	leaderboards.change_name(name_label.text)
 	
 func play():
+	name_label.text = leaderboards.player.name
+	if name_label.text != "Anon": rename_help.hide()
 	cam.shake(5, 0.15)
 	kicker.line.show()
 	kicker.placing = true
@@ -148,6 +169,7 @@ func reset_multi():
 
 func failed():
 	if has_failed:
+		leaderboards.submit(total_score, level)
 		await get_tree().create_timer(0.9).timeout
 		cam.shake(20, 0.25)
 		appearers[2].appear()
