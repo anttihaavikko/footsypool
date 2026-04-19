@@ -13,7 +13,9 @@
 [ext_resource type="Texture2D" uid="uid://uv58kemqun88" path="res://Sprites/hair1.png" id="9_1e1ve"]
 [ext_resource type="Script" uid="uid://cahkyqjkmgnwc" path="res://_Starter/Scripts/visible_node.gd" id="9_i4xq5"]
 [ext_resource type="Shader" uid="uid://7gwbqnj5dg4s" path="res://_Starter/Shaders/wavy.gdshader" id="9_m3f3w"]
+[ext_resource type="Texture2D" uid="uid://cbl16nlj7kfdu" path="res://Sprites/shadow.png" id="12_ny48v"]
 [ext_resource type="Texture2D" uid="uid://4w0agfrsmsyh" path="res://Sprites/hair2.png" id="12_ub2tl"]
+[ext_resource type="Script" uid="uid://dtf0neflrlh4v" path="res://_Starter/Scripts/shine.gd" id="13_jww68"]
 [ext_resource type="Texture2D" uid="uid://i45jd31m1yrl" path="res://Sprites/hair3.png" id="13_kxkj1"]
 [ext_resource type="Texture2D" uid="uid://coe2sxdjaspvp" path="res://Sprites/hair4.png" id="14_kek35"]
 [ext_resource type="Texture2D" uid="uid://bkoko0l7rs7ej" path="res://Sprites/hair5.png" id="15_6hqwx"]
@@ -23,6 +25,7 @@
 [ext_resource type="Texture2D" uid="uid://bgkksg5qd6bf" path="res://Sprites/hair-strand.png" id="20_wo7fb"]
 [ext_resource type="Texture2D" uid="uid://ch75dv84rg7hm" path="res://Sprites/hair8.png" id="21_183wy"]
 [ext_resource type="Texture2D" uid="uid://c3pjf2bmsans" path="res://Sprites/hair9.png" id="22_cv7qn"]
+[ext_resource type="Texture2D" uid="uid://b6cdoh8up7a1r" path="res://Sprites/shine.png" id="23_k6vcc"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2hl5x"]
 shader = ExtResource("3_tuggm")
@@ -36,6 +39,9 @@ shader_parameter/time_mod = 1.0
 [sub_resource type="Curve" id="Curve_ix1ld"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.92288554, 1), -0.023998557, -0.023998557, 0, 0, Vector2(1, 0.69243765), -16.779707, 0.0, 0, 0]
 point_count = 3
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ny48v"]
+blend_mode = 3
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_rjfuf"]
 shader = ExtResource("9_m3f3w")
@@ -1163,6 +1169,19 @@ offset_top = -7.7200527
 offset_right = 16.724665
 offset_bottom = -0.49093437
 color = Color(1, 0.6509804, 0.61960787, 1)
+
+[node name="Shadow Mask" type="Sprite2D" parent="Body/Torso" unique_id=1742294346]
+clip_children = 1
+position = Vector2(-0.0026450157, -0.7591095)
+scale = Vector2(0.9407501, 0.9073132)
+texture = ExtResource("23_k6vcc")
+
+[node name="Shadows" type="Sprite2D" parent="Body/Torso/Shadow Mask" unique_id=391123727]
+material = SubResource("CanvasItemMaterial_ny48v")
+scale = Vector2(1, 0.99999994)
+texture = ExtResource("12_ny48v")
+script = ExtResource("13_jww68")
+target = Vector2(960, 0)
 
 [node name="Spot Wrap" type="Node2D" parent="Body/Torso" unique_id=1106606393]
 position = Vector2(6.231094e-06, 93.905525)
