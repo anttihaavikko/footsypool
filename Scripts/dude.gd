@@ -50,6 +50,10 @@ func set_number(num: int):
 	score = num
 	number.text = str(num)
 
+func step():
+	await get_tree().create_timer(0.25).timeout
+	SoundEffects.singleton.add(18, global_position, randf_range(0.25, 0.5))
+
 func kick(left: bool):
 	SoundEffects.singleton.add(2, global_position, 2)
 	SoundEffects.singleton.add(10, global_position)
