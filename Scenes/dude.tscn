@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cwqttq0gfp7r8" path="res://Scripts/dude.gd" id="1_3qfnf"]
 [ext_resource type="Texture2D" uid="uid://cijvrkcbnjaal" path="res://_Starter/Sprites/circle.png" id="1_smxbw"]
 [ext_resource type="Texture2D" uid="uid://djehu5xecwaj" path="res://Sprites/dashed_ring.png" id="3_rjfuf"]
+[ext_resource type="Shader" uid="uid://dw5u0j1r1we5x" path="res://_Starter/Shaders/blob.gdshader" id="3_tuggm"]
 [ext_resource type="Script" uid="uid://b2krsg1pv25ww" path="res://Scripts/catcher.gd" id="4_7cx2x"]
 [ext_resource type="PackedScene" uid="uid://dxxgw2udie8rg" path="res://_Starter/Scenes/face.tscn" id="5_ee6w5"]
 [ext_resource type="Texture2D" uid="uid://bh1de0fo3xhfk" path="res://Sprites/dude_torso.png" id="5_egexo"]
@@ -18,6 +19,15 @@
 [ext_resource type="Texture2D" uid="uid://bkoko0l7rs7ej" path="res://Sprites/hair5.png" id="15_6hqwx"]
 [ext_resource type="Texture2D" uid="uid://crqwtmr1bs3ar" path="res://Sprites/hair6.png" id="16_fgw7f"]
 [ext_resource type="Texture2D" uid="uid://dpod0n5byluhv" path="res://Sprites/hair7.png" id="17_ix1ld"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2hl5x"]
+shader = ExtResource("3_tuggm")
+shader_parameter/amount = 6.0
+shader_parameter/rotation_speed = 3.0
+shader_parameter/offset = 0.0
+shader_parameter/speed = 0.1
+shader_parameter/peaks = 7.0
+shader_parameter/time_mod = 1.0
 
 [sub_resource type="Curve" id="Curve_ix1ld"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.92288554, 1), -0.023998557, -0.023998557, 0, 0, Vector2(1, 0.69243765), -16.779707, 0.0, 0, 0]
@@ -1048,6 +1058,7 @@ texture = ExtResource("1_smxbw")
 
 [node name="Ring" type="Sprite2D" parent="." unique_id=1963438287]
 visible = false
+material = SubResource("ShaderMaterial_2hl5x")
 scale = Vector2(1.1220118, 1.1220118)
 texture = ExtResource("3_rjfuf")
 
