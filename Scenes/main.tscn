@@ -16,6 +16,7 @@
 [ext_resource type="AudioStream" uid="uid://ty16g1h42hvc" path="res://Sounds/kick.wav" id="5_aqgau"]
 [ext_resource type="Texture2D" uid="uid://nb5gcduaaq4o" path="res://Sprites/cross.png" id="5_d1ilt"]
 [ext_resource type="AudioStream" uid="uid://di6gcv45ibek5" path="res://Sounds/bling.wav" id="6_8cuat"]
+[ext_resource type="PackedScene" uid="uid://chqj6ufs2ndpi" path="res://upward_bits.tscn" id="6_2060n"]
 [ext_resource type="Script" uid="uid://b0fr17vp8abvx" path="res://_Starter/Scripts/dev_restart.gd" id="7_6bp64"]
 [ext_resource type="AudioStream" uid="uid://cllilpcrjx0p0" path="res://Sounds/jump2.wav" id="7_o1aky"]
 [ext_resource type="Texture2D" uid="uid://cspmmrbtbfuq6" path="res://Sprites/area.png" id="8_344ge"]
@@ -103,7 +104,7 @@ point_count = 3
 
 [node name="Effects" type="Node" parent="." unique_id=1633762614]
 script = ExtResource("1_fdnlq")
-effects = Array[PackedScene]([ExtResource("13_fdnlq"), ExtResource("3_ptfg5"), ExtResource("57_2daye"), ExtResource("5_1semv")])
+effects = Array[PackedScene]([ExtResource("13_fdnlq"), ExtResource("3_ptfg5"), ExtResource("57_2daye"), ExtResource("5_1semv"), ExtResource("6_2060n")])
 metadata/_custom_type_script = "uid://calgx5smnk57"
 
 [node name="SoundEffects" type="Node" parent="." unique_id=1257381533]

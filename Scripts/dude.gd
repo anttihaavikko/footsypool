@@ -71,6 +71,7 @@ func kick_after(left: bool, delay: float):
 func hop():
 	anim.speed_scale = 1.5 * get_anim_speed()
 	anim.play("hop")
+	Effects.singleton.add(4, global_position)
 	SoundEffects.singleton.add(1, global_position)
 	SoundEffects.singleton.add(0, global_position)
 	await anim.animation_finished

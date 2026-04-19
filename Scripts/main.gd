@@ -193,7 +193,9 @@ func failed():
 		appearers[3].appear(0.2)
 		appearers[4].appear(0.4)
 	else:
+		cam.shake(10, 0.2)
 		await get_tree().create_timer(0.75).timeout
+		cam.shake(15, 0.2)
 		pitch_music(0.5, 0.4)
 		SoundEffects.singleton.add(4, global_position, 3)
 		# MusicEffector.singleton.pitch(0.8, 0.75, true)
