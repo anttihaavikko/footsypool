@@ -76,6 +76,7 @@ func bounce(dir: Vector2):
 		else:
 			await get_tree().create_timer(0.4).timeout
 			main.bad("DROPPED THE BALL!", pos)
+			main.reset_multi()
 			bad_sound(pos)
 			main.failed()
 			return

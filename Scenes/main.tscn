@@ -173,41 +173,41 @@ color = Color(0, 0, 0, 1)
 
 [node name="Area" type="ColorRect" parent="." unique_id=206575637]
 offset_left = -2022.0
-offset_top = -141.0
+offset_top = -1603.0
 offset_right = 4101.0
-offset_bottom = 1220.0
+offset_bottom = 2182.0
 color = Color(0.6627451, 0.9411765, 0.81960785, 1)
 
 [node name="Goal" type="ColorRect" parent="Area" unique_id=1575990168]
 layout_mode = 0
 offset_left = 2793.0
-offset_top = 317.0
+offset_top = 1779.0
 offset_right = 3164.0
-offset_bottom = 452.0
+offset_bottom = 1914.0
 color = Color(0.6627451, 0.9411765, 0.81960785, 1)
 
 [node name="Stripes Left" type="Sprite2D" parent="Area" unique_id=997127688]
 self_modulate = Color(0, 0, 0, 0.2)
-position = Vector2(2097, 869.99994)
+position = Vector2(2097, 2332)
 scale = Vector2(0.23657721, 0.23534954)
 texture = ExtResource("16_k12tt")
 
 [node name="Stripes Left2" type="Sprite2D" parent="Area" unique_id=1534753849]
 self_modulate = Color(0, 0, 0, 0.2)
-position = Vector2(1901, 969.99994)
+position = Vector2(1901, 2432)
 scale = Vector2(0.23657721, 0.23534954)
 texture = ExtResource("16_k12tt")
 
 [node name="Stripes Right" type="Sprite2D" parent="Area" unique_id=1504214409]
 self_modulate = Color(0, 0, 0, 0.2)
-position = Vector2(3869, 838.99994)
+position = Vector2(3869, 2301)
 scale = Vector2(0.23657721, 0.23534954)
 texture = ExtResource("16_k12tt")
 flip_h = true
 
 [node name="Stripes Right2" type="Sprite2D" parent="Area" unique_id=384523280]
 self_modulate = Color(0, 0, 0, 0.2)
-position = Vector2(4048, 852)
+position = Vector2(4048, 2314)
 scale = Vector2(0.23490581, 0.23368679)
 texture = ExtResource("16_k12tt")
 flip_h = true
@@ -215,37 +215,33 @@ flip_h = true
 [node name="Decos" type="Sprite2D" parent="Area" unique_id=1249309810]
 visible = false
 self_modulate = Color(1, 1, 1, 0.18431373)
-position = Vector2(2943, 685.00006)
+position = Vector2(2943, 2147)
 scale = Vector2(0.9472575, 0.9472575)
 texture = ExtResource("17_h1bgf")
 
-[node name="ColorRect" type="ColorRect" parent="Area" unique_id=814313933]
-layout_mode = 0
-offset_left = 1736.0
-offset_top = -118.0
-offset_right = 1758.0
-offset_bottom = 1516.0
+[node name="ColorRect" type="ColorRect" parent="." unique_id=814313933]
+offset_left = -286.0
+offset_top = -259.0
+offset_right = -264.0
+offset_bottom = 1375.0
 
-[node name="ColorRect2" type="ColorRect" parent="Area" unique_id=1432830308]
-layout_mode = 0
-offset_left = 4205.0
-offset_top = -118.0
-offset_right = 4227.0
-offset_bottom = 1516.0
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=1432830308]
+offset_left = 2183.0
+offset_top = -259.0
+offset_right = 2205.0
+offset_bottom = 1375.0
 
-[node name="ColorRect3" type="ColorRect" parent="Area" unique_id=1155561157]
-layout_mode = 0
-offset_left = 4248.0
-offset_top = -118.0
-offset_right = 4266.0
-offset_bottom = 1516.0
+[node name="ColorRect3" type="ColorRect" parent="." unique_id=1155561157]
+offset_left = 2226.0
+offset_top = -259.0
+offset_right = 2244.0
+offset_bottom = 1375.0
 
-[node name="ColorRect4" type="ColorRect" parent="Area" unique_id=1516370352]
-layout_mode = 0
-offset_left = 1696.0
-offset_top = -118.0
-offset_right = 1714.0
-offset_bottom = 1516.0
+[node name="ColorRect4" type="ColorRect" parent="." unique_id=1516370352]
+offset_left = -326.0
+offset_top = -259.0
+offset_right = -308.0
+offset_bottom = 1375.0
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=661814448]
 position = Vector2(961, 539)
@@ -1057,6 +1053,7 @@ width_curve = SubResource("Curve_1w6v2")
 
 [connection signal="pressed" from="CanvasLayer/Control/Settings/Button2" to="CanvasLayer/Control/Settings" method="toggle_fullscreen"]
 [connection signal="pressed" from="CanvasLayer/Control/Play Wrap/Play Button" to="Main" method="play"]
+[connection signal="pressed" from="CanvasLayer/Control/Again Wrap/Again" to="Main" method="pan_off"]
 [connection signal="pressed" from="CanvasLayer/Control/Again Wrap/Again" to="CanvasLayer/Control/Settings" method="restart"]
 [connection signal="pressed" from="CanvasLayer/Control/Quit Wrap/Quit" to="Blinders" method="quit"]
 [connection signal="pressed" from="CanvasLayer/Control/LB Next/Button" to="CanvasLayer/Control/LB Wrap/Leaderboards" method="next_page"]

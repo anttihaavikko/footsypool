@@ -37,6 +37,11 @@ var started := false
 
 func _ready() -> void:
 	# MusicEffector.singleton.pitch(1, 1, false)
+	var p := cam.global_position
+	cam.global_position += Vector2.UP * 200
+	cam.zoom = Vector2.ONE * 0.8
+	get_tree().create_tween().tween_property(cam, "global_position", p, 1).set_trans(Tween.TRANS_SPRING)
+	get_tree().create_tween().tween_property(cam, "zoom", Vector2.ONE, 1).set_trans(Tween.TRANS_SPRING)
 	name_label.focus_entered.connect(input_focused)
 	name_label.focus_exited.connect(change_name)
 	name_label.text_changed.connect(text_changed)
@@ -44,6 +49,10 @@ func _ready() -> void:
 	kicker.line.hide()
 	add_dude(true, get_start_pos())
 	await dudes.back().moved
+	
+func pan_off():
+	get_tree().create_tween().tween_property(cam, "global_position", cam.global_position + Vector2.UP * 300, 0.3).set_trans(Tween.TRANS_SPRING)
+	get_tree().create_tween().tween_property(cam, "zoom", Vector2.ONE * 0.8, 0.3).set_trans(Tween.TRANS_SPRING)
 
 func text_changed(content: String):
 	var regex = RegEx.new()
@@ -149,8 +158,8 @@ func get_start_pos() -> Vector2:
 	return global_position + Vector2.UP * 50
 
 func pop_multi(pos: Vector2):
-	multi += 1
-	Effects.singleton.pop("[wave]x%d[/wave] " % [multi], pos)
+	multi += ball.bounces
+	Effects.singleton.pop("[wave]x%d[/wave] " % [ball.bounces], pos)
 	multi_label.text = "x%d " % [multi]
 
 func add_score(amount: int, pos: Vector2):
