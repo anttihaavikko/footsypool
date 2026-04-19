@@ -57,7 +57,7 @@ func bounce(dir: Vector2):
 			main.cam.shake(3, 0.1)
 			bounce(kicker.reflect(dir, result.normal))
 			if result.catcher:
-				result.catcher.kick(false)
+				result.catcher.kick(global_position.x < result.catcher.global_position.x)
 		else:
 			await get_tree().create_timer(0.4).timeout
 			main.bad("DROPPED THE BALL!", pos)
