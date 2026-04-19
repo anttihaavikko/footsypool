@@ -22,12 +22,14 @@
 [ext_resource type="Script" uid="uid://clg7ymun2dxb2" path="res://_Starter/Scripts/options_menu.gd" id="18_b3802"]
 [ext_resource type="Texture2D" uid="uid://k5uyfm3uxpmo" path="res://_Starter/Sprites/menu-hamburger.png" id="19_fevyy"]
 [ext_resource type="Theme" uid="uid://dcgt6p5ro22q2" path="res://_Starter/Themes/theme.tres" id="19_hibaj"]
+[ext_resource type="Script" uid="uid://ycuhajgaxxh7" path="res://_Starter/Scripts/leaderboards.gd" id="20_hpc6h"]
 [ext_resource type="Texture2D" uid="uid://cnwp67b5haw7c" path="res://_Starter/Sprites/fullscreen.png" id="21_pdsj5"]
 [ext_resource type="PackedScene" uid="uid://b8agfuem7q6wk" path="res://_Starter/Scenes/blinders.tscn" id="22_ee4r6"]
 [ext_resource type="Script" uid="uid://dkwkobpcq5j4v" path="res://_Starter/Scripts/appearer.gd" id="22_gt3je"]
 [ext_resource type="Script" uid="uid://dtybvy8y50rsc" path="res://_Starter/Scripts/button_hover.gd" id="23_cbgmd"]
 [ext_resource type="Script" uid="uid://3g8mgivqrdc4" path="res://_Starter/Scripts/burst.gd" id="27_1w6v2"]
 [ext_resource type="Shader" uid="uid://dw5u0j1r1we5x" path="res://_Starter/Shaders/blob.gdshader" id="27_6vcvc"]
+[ext_resource type="PackedScene" uid="uid://cb5t88f4kwnhd" path="res://_Starter/Scenes/score_row.tscn" id="27_kltya"]
 [ext_resource type="Texture2D" uid="uid://bdqjnjnqqxgsv" path="res://Sprites/logo.png" id="27_ueoa1"]
 [ext_resource type="Script" uid="uid://uxu8p38o38ip" path="res://_Starter/Scripts/mover.gd" id="29_7k868"]
 
@@ -607,6 +609,49 @@ vertical_alignment = 1
 script = ExtResource("22_gt3je")
 appear_after = 0.5
 center_pivot = true
+
+[node name="Leaderboards2" type="RichTextLabel" parent="CanvasLayer/Control" unique_id=619148881]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -6.0
+offset_top = -117.0
+offset_right = -5.0
+offset_bottom = 38.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(963, 86)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme = ExtResource("19_hibaj")
+theme_override_fonts/normal_font = ExtResource("15_wsu2k")
+theme_override_font_sizes/normal_font_size = 44
+bbcode_enabled = true
+text = "LEADERBOARDS"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("22_gt3je")
+appear_after = 0.5
+center_pivot = true
+
+[node name="Leaderboards" type="VBoxContainer" parent="CanvasLayer/Control" unique_id=513684521]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -449.0
+offset_top = -19.0
+offset_right = 470.0
+offset_bottom = 400.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("19_hibaj")
+script = ExtResource("20_hpc6h")
+per_page = 10
+row_prefab = ExtResource("27_kltya")
 
 [node name="Play Wrap" type="Control" parent="CanvasLayer/Control" unique_id=1401011537]
 layout_mode = 1
