@@ -27,6 +27,7 @@ func _ready() -> void:
 		row.flag.texture.resource_local_to_scene = true
 		rows.push_back(row)
 		add_child(row)
+	http_req.request_completed.connect(got_scores)
 	load_scores(0)
 
 func next_page():
@@ -44,7 +45,6 @@ func change_name(to: String):
 
 func load_scores(page: int):
 	var url = "%s/leaderboards/load-scores.php?amt=%d&p=%d&game=%s" % [base_url, per_page, page, game_name]
-	http_req.request_completed.connect(got_scores)
 	http_req.request(url)
 	
 func submit(score: int, level: int):
