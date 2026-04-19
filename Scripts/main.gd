@@ -12,6 +12,7 @@ class_name Main extends Node2D
 @export var buttons: Array[Button]
 @export var menu: OptionsMenu
 @export var appearers: Array[Appearer]
+@export var floating_help: RichTextLabel
 
 var dudes: Array[Dude] = []
 var spots: Array[Vector2] = []
@@ -45,6 +46,11 @@ func _process(_delta: float) -> void:
 func hide_help():
 	appearers[0].disappear(0.15)
 	appearers[1].disappear()
+
+func show_floating_help(text: String, pos: Vector2):
+	floating_help.global_position = pos + Vector2.UP * 120 - 0.5 * floating_help.size
+	floating_help.text = Utils.as_wavy(text)
+	floating_help.show()
 
 func add_dude(player: bool, pos: Vector2):
 	if player: player_count += 1
@@ -130,7 +136,7 @@ func reset_multi():
 
 func failed():
 	if has_failed:
-		await get_tree().create_timer(0.7).timeout
+		await get_tree().create_timer(0.9).timeout
 		appearers[2].appear()
 	else:
 		await get_tree().create_timer(0.75).timeout

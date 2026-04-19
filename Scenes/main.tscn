@@ -25,6 +25,7 @@
 [ext_resource type="Texture2D" uid="uid://cnwp67b5haw7c" path="res://_Starter/Sprites/fullscreen.png" id="21_pdsj5"]
 [ext_resource type="PackedScene" uid="uid://b8agfuem7q6wk" path="res://_Starter/Scenes/blinders.tscn" id="22_ee4r6"]
 [ext_resource type="Script" uid="uid://dkwkobpcq5j4v" path="res://_Starter/Scripts/appearer.gd" id="22_gt3je"]
+[ext_resource type="Script" uid="uid://dtybvy8y50rsc" path="res://_Starter/Scripts/button_hover.gd" id="23_cbgmd"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_8gbba"]
 
@@ -152,6 +153,34 @@ position = Vector2(2943, 685.00006)
 scale = Vector2(0.9472575, 0.9472575)
 texture = ExtResource("17_h1bgf")
 
+[node name="ColorRect" type="ColorRect" parent="Area" unique_id=814313933]
+layout_mode = 0
+offset_left = 1736.0
+offset_top = -118.0
+offset_right = 1758.0
+offset_bottom = 1516.0
+
+[node name="ColorRect2" type="ColorRect" parent="Area" unique_id=1432830308]
+layout_mode = 0
+offset_left = 4205.0
+offset_top = -118.0
+offset_right = 4227.0
+offset_bottom = 1516.0
+
+[node name="ColorRect3" type="ColorRect" parent="Area" unique_id=1155561157]
+layout_mode = 0
+offset_left = 4248.0
+offset_top = -118.0
+offset_right = 4266.0
+offset_bottom = 1516.0
+
+[node name="ColorRect4" type="ColorRect" parent="Area" unique_id=1516370352]
+layout_mode = 0
+offset_left = 1696.0
+offset_top = -118.0
+offset_right = 1714.0
+offset_bottom = 1516.0
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=661814448]
 position = Vector2(961, 539)
 script = ExtResource("12_6iyac")
@@ -196,7 +225,7 @@ cursor = NodePath("../Cursor")
 cursor_ring = NodePath("../Cursor/Spot")
 cursor_cross = NodePath("../Cursor/Cross")
 
-[node name="Main" type="Node2D" parent="." unique_id=1427521217 node_paths=PackedStringArray("kicker", "ball", "cam", "multi_label", "score_label", "goal_score_label", "round_label", "name_label", "buttons", "menu", "appearers")]
+[node name="Main" type="Node2D" parent="." unique_id=1427521217 node_paths=PackedStringArray("kicker", "ball", "cam", "multi_label", "score_label", "goal_score_label", "round_label", "name_label", "buttons", "menu", "appearers", "floating_help")]
 position = Vector2(966, 935)
 script = ExtResource("1_21xkr")
 kicker = NodePath("../Kicker")
@@ -211,6 +240,7 @@ name_label = NodePath("../CanvasLayer/Control/Name")
 buttons = [NodePath("../CanvasLayer/Control/Settings/Button"), NodePath("../CanvasLayer/Control/Settings/Button2")]
 menu = NodePath("../CanvasLayer/Control/Settings")
 appearers = [NodePath("../CanvasLayer/Control/Place Help"), NodePath("../CanvasLayer/Control/Place Help Sub"), NodePath("../CanvasLayer/Control/Game Over")]
+floating_help = NodePath("../Floating Help")
 
 [node name="Ball" type="Node2D" parent="." unique_id=5689709 node_paths=PackedStringArray("kicker", "main", "sprite")]
 position = Vector2(966, 935)
@@ -366,6 +396,7 @@ theme = ExtResource("19_hibaj")
 theme_override_constants/icon_max_width = 40
 icon = ExtResource("19_fevyy")
 icon_alignment = 1
+script = ExtResource("23_cbgmd")
 
 [node name="Button2" type="Button" parent="CanvasLayer/Control/Settings" unique_id=2086278929]
 layout_mode = 1
@@ -381,6 +412,7 @@ theme = ExtResource("19_hibaj")
 theme_override_constants/icon_max_width = 46
 icon = ExtResource("21_pdsj5")
 icon_alignment = 1
+script = ExtResource("23_cbgmd")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control/Settings" unique_id=754162604]
 layout_mode = 1
@@ -501,5 +533,23 @@ script = ExtResource("22_gt3je")
 center_pivot = true
 
 [node name="Blinders" parent="." unique_id=843717358 instance=ExtResource("22_ee4r6")]
+
+[node name="Floating Help" type="RichTextLabel" parent="." unique_id=757876619]
+z_index = 3000
+offset_left = 404.0
+offset_top = 732.0
+offset_right = 858.0
+offset_bottom = 873.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_constants/outline_size = 16
+theme_override_fonts/normal_font = ExtResource("15_wsu2k")
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = "[wave]Double touches
+are punished"
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="pressed" from="CanvasLayer/Control/Settings/Button2" to="CanvasLayer/Control/Settings" method="toggle_fullscreen"]

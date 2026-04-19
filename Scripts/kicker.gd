@@ -22,6 +22,7 @@ func _process(_delta: float) -> void:
 	bounces = 0
 	line_len = 0
 	line.clear_points()
+	main.floating_help.hide()
 
 	if catcher: catcher.catch_ring.hide()
 
@@ -51,6 +52,8 @@ func add_bounce(from: Vector2, dir: Vector2):
 		if result.catcher:
 			catcher = result.catcher
 			catcher.catch_ring.show()
+			if catcher.touched and main.level < 5:
+				main.show_floating_help("Double touches\nare punished", catcher.global_position)
 
 func reflect(dir: Vector2, normal: Vector2) -> Vector2:
 	return dir - 2 * dir.dot(normal) * normal
