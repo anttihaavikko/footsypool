@@ -149,7 +149,10 @@ func reset_multi():
 func failed():
 	if has_failed:
 		await get_tree().create_timer(0.9).timeout
+		cam.shake(20, 0.25)
 		appearers[2].appear()
+		appearers[3].appear(0.2)
+		appearers[4].appear(0.4)
 	else:
 		await get_tree().create_timer(0.75).timeout
 		has_failed = true

@@ -260,7 +260,7 @@ round_label = NodePath("../CanvasLayer/Control/Round")
 name_label = NodePath("../CanvasLayer/Control/Name")
 buttons = [NodePath("../CanvasLayer/Control/Settings/Button"), NodePath("../CanvasLayer/Control/Settings/Button2")]
 menu = NodePath("../CanvasLayer/Control/Settings")
-appearers = [NodePath("../CanvasLayer/Control/Place Help"), NodePath("../CanvasLayer/Control/Place Help Sub"), NodePath("../CanvasLayer/Control/Game Over")]
+appearers = [NodePath("../CanvasLayer/Control/Place Help"), NodePath("../CanvasLayer/Control/Place Help Sub"), NodePath("../CanvasLayer/Control/Game Over"), NodePath("../CanvasLayer/Control/Again Wrap"), NodePath("../CanvasLayer/Control/Quit Wrap")]
 floating_help = NodePath("../Floating Help")
 burst = NodePath("../Burst")
 hide_on_start = [NodePath("../CanvasLayer/Control/Score"), NodePath("../CanvasLayer/Control/Multi"), NodePath("../CanvasLayer/Control/Name"), NodePath("../CanvasLayer/Control/Round"), NodePath("../Goal Score Title"), NodePath("../Goal Score")]
@@ -538,17 +538,17 @@ anchors_preset = 14
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_top = -104.0
+offset_top = -233.0
 offset_right = 1.0
-offset_bottom = 51.0
+offset_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(963, 86)
 pivot_offset_ratio = Vector2(0.5, 0.5)
 theme = ExtResource("19_hibaj")
-theme_override_constants/outline_size = 32
+theme_override_constants/outline_size = 40
 theme_override_fonts/normal_font = ExtResource("15_wsu2k")
-theme_override_font_sizes/normal_font_size = 128
+theme_override_font_sizes/normal_font_size = 150
 bbcode_enabled = true
 text = "[wave]GAME OVER"
 horizontal_alignment = 1
@@ -636,6 +636,66 @@ theme = ExtResource("19_hibaj")
 theme_override_fonts/font = ExtResource("15_wsu2k")
 theme_override_font_sizes/font_size = 50
 text = "PLAY"
+script = ExtResource("23_cbgmd")
+metadata/_custom_type_script = "uid://dtybvy8y50rsc"
+
+[node name="Again Wrap" type="Control" parent="CanvasLayer/Control" unique_id=2047747827]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -178.0
+offset_top = 17.0
+offset_right = 179.0
+offset_bottom = 152.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+script = ExtResource("22_gt3je")
+
+[node name="Again" type="Button" parent="CanvasLayer/Control/Again Wrap" unique_id=2099983070]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("19_hibaj")
+theme_override_fonts/font = ExtResource("15_wsu2k")
+theme_override_font_sizes/font_size = 50
+text = "Try again?"
+script = ExtResource("23_cbgmd")
+metadata/_custom_type_script = "uid://dtybvy8y50rsc"
+
+[node name="Quit Wrap" type="Control" parent="CanvasLayer/Control" unique_id=328890916]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -102.0
+offset_top = 167.0
+offset_right = 103.0
+offset_bottom = 264.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+script = ExtResource("22_gt3je")
+
+[node name="Quit" type="Button" parent="CanvasLayer/Control/Quit Wrap" unique_id=413943084]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("19_hibaj")
+theme_override_fonts/font = ExtResource("15_wsu2k")
+theme_override_font_sizes/font_size = 40
+text = "Quit"
 script = ExtResource("23_cbgmd")
 metadata/_custom_type_script = "uid://dtybvy8y50rsc"
 
@@ -766,3 +826,5 @@ width_curve = SubResource("Curve_1w6v2")
 
 [connection signal="pressed" from="CanvasLayer/Control/Settings/Button2" to="CanvasLayer/Control/Settings" method="toggle_fullscreen"]
 [connection signal="pressed" from="CanvasLayer/Control/Play Wrap/Play Button" to="Main" method="play"]
+[connection signal="pressed" from="CanvasLayer/Control/Again Wrap/Again" to="CanvasLayer/Control/Settings" method="restart"]
+[connection signal="pressed" from="CanvasLayer/Control/Quit Wrap/Quit" to="Blinders" method="quit"]
