@@ -2,12 +2,25 @@
 
 [ext_resource type="Script" uid="uid://b0xj8uv7i86h5" path="res://_Starter/Scripts/score_row.gd" id="1_tfegv"]
 [ext_resource type="FontFile" uid="uid://db8vhjshhrvdi" path="res://Misc/norwester.otf" id="2_ah7sp"]
+[ext_resource type="Texture2D" uid="uid://jbo2w1jpf8jt" path="res://_Starter/Sprites/flags.png" id="2_gms0h"]
 
-[node name="Row" type="HBoxContainer" unique_id=1920504819 node_paths=PackedStringArray("name_label", "score_label")]
+[sub_resource type="AtlasTexture" id="AtlasTexture_tfegv"]
+atlas = ExtResource("2_gms0h")
+region = Rect2(0, 0, 32, 32)
+
+[node name="Row" type="HBoxContainer" unique_id=1920504819 node_paths=PackedStringArray("name_label", "score_label", "flag")]
 custom_minimum_size = Vector2(300, 0)
+theme_override_constants/separation = 12
 script = ExtResource("1_tfegv")
 name_label = NodePath("Name")
 score_label = NodePath("Score")
+flag = NodePath("Flag")
+
+[node name="Flag" type="TextureRect" parent="." unique_id=154318202]
+custom_minimum_size = Vector2(15, 0)
+layout_mode = 2
+texture = SubResource("AtlasTexture_tfegv")
+stretch_mode = 5
 
 [node name="Name" type="RichTextLabel" parent="." unique_id=356705045]
 layout_mode = 2
