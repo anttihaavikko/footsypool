@@ -14,6 +14,8 @@ class_name Main extends Node2D
 @export var appearers: Array[Appearer]
 @export var floating_help: RichTextLabel
 @export var burst: Burst
+@export var hide_on_start: Array[Node]
+@export var start_stuff: Array[Appearer]
 
 var dudes: Array[Dude] = []
 var spots: Array[Vector2] = []
@@ -28,15 +30,24 @@ var has_failed := false
 var shown_kick_help := false
 var shown_opponent_help := false
 var has_moved := false
+var started := false
 
 func _ready() -> void:
+	for hh in hide_on_start: hh.hide()
 	kicker.line.hide()
 	add_dude(true, get_start_pos())
 	await dudes.back().moved
 	kicker.line.show()
 	kicker.placing = true
-	await get_tree().create_timer(0.75).timeout
+	
+func play():
+	cam.shake(5, 0.15)
+	for ss in start_stuff:
+		ss.disappear()
+	started = true
+	for hh in hide_on_start: hh.show()
 	if has_moved: return
+	await get_tree().create_timer(0.5).timeout
 	show_help("(Move) the (player) to the (field)!", "(Click) on the (spot) you desire...")
 
 func _process(_delta: float) -> void:
@@ -154,3 +165,7 @@ func wait_and_shake(delay: float):
 
 func halve_score():
 	score = roundi(score * 0.5)
+
+
+func _on_play_button_pressed() -> void:
+	pass # Replace with function body.

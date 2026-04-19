@@ -91,6 +91,9 @@ func is_inside(pos: Vector2) -> bool:
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.is_pressed():
+		if not main.started:
+			return
+
 		var mp := get_global_mouse_position()
 		
 		if main.menu.open or main.buttons.any(func(b: Button): return b.is_hovered()):
