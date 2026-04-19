@@ -18,6 +18,7 @@ class_name Main extends Node2D
 @export var start_stuff: Array[Appearer]
 @export var leaderboards: Leaderboards
 @export var rename_help: Node2D
+@export var music: AudioStreamPlayer
 
 var dudes: Array[Dude] = []
 var spots: Array[Vector2] = []
@@ -35,6 +36,7 @@ var has_moved := false
 var started := false
 
 func _ready() -> void:
+	# MusicEffector.singleton.pitch(1, 1, false)
 	name_label.focus_entered.connect(input_focused)
 	name_label.focus_exited.connect(change_name)
 	name_label.text_changed.connect(text_changed)
@@ -149,6 +151,8 @@ func pop_multi(pos: Vector2):
 func add_score(amount: int, pos: Vector2):
 	score += amount * multi
 	Effects.singleton.pop("[wave][font_size=80]+%s[/font_size][/wave]" % [Utils.as_score(amount * multi)], pos)
+	SoundEffects.singleton.add(12, pos, 0.3)
+	SoundEffects.singleton.add(13, pos, 1.3)
 	goal_score_label.text = Utils.as_score(score)
 
 func bad(text: String, pos: Vector2):
@@ -171,12 +175,17 @@ func failed():
 	if has_failed:
 		leaderboards.submit(total_score, level)
 		await get_tree().create_timer(0.9).timeout
+		SoundEffects.singleton.add(4, global_position, 3)
+		# MusicEffector.singleton.pitch(0, 1, false)
+		get_tree().create_tween().tween_property(music, "pitch_scale", 0, 2).set_trans(Tween.TRANS_QUAD)
 		cam.shake(20, 0.25)
 		appearers[2].appear()
 		appearers[3].appear(0.2)
 		appearers[4].appear(0.4)
 	else:
 		await get_tree().create_timer(0.75).timeout
+		SoundEffects.singleton.add(4, global_position, 3)
+		# MusicEffector.singleton.pitch(0.8, 0.75, true)
 		has_failed = true
 		Effects.singleton.pop("[wave][font_size=50]Last chance...", global_position)
 		await get_tree().create_timer(0.5).timeout
@@ -190,7 +199,6 @@ func wait_and_shake(delay: float):
 
 func halve_score():
 	score = roundi(score * 0.5)
-
 
 func _on_play_button_pressed() -> void:
 	pass # Replace with function body.

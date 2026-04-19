@@ -105,6 +105,8 @@ func _input(event: InputEvent) -> void:
 			main.has_moved = true
 			if not is_inside(mp):
 				return
+			SoundEffects.singleton.add(3, mp)
+			SoundEffects.singleton.add(2, mp, 1.5)
 			main.hide_help()
 			placing = false
 			main.dudes.back().move_to(mp)

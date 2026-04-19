@@ -9,17 +9,32 @@
 [ext_resource type="Script" path="res://_Starter/Scripts/sound_effects.gd" id="3_3pmx8"]
 [ext_resource type="Script" uid="uid://bnlyvi44xpv4y" path="res://Scripts/ball.gd" id="3_jjvhh"]
 [ext_resource type="Texture2D" uid="uid://dg0vam738aq31" path="res://Sprites/dashed.svg" id="3_ynf5e"]
+[ext_resource type="AudioStream" uid="uid://bk0jwfmb6xxeb" path="res://Sounds/jump.wav" id="4_536cc"]
 [ext_resource type="PackedScene" uid="uid://p0a0dayjvrf" path="res://_Starter/Scenes/sound.tscn" id="4_u50mg"]
+[ext_resource type="AudioStream" uid="uid://ty16g1h42hvc" path="res://Sounds/kick.wav" id="5_aqgau"]
 [ext_resource type="Texture2D" uid="uid://nb5gcduaaq4o" path="res://Sprites/cross.png" id="5_d1ilt"]
+[ext_resource type="AudioStream" uid="uid://di6gcv45ibek5" path="res://Sounds/bling.wav" id="6_8cuat"]
 [ext_resource type="Script" uid="uid://b0fr17vp8abvx" path="res://_Starter/Scripts/dev_restart.gd" id="7_6bp64"]
+[ext_resource type="AudioStream" uid="uid://cllilpcrjx0p0" path="res://Sounds/jump2.wav" id="7_o1aky"]
 [ext_resource type="Texture2D" uid="uid://cspmmrbtbfuq6" path="res://Sprites/area.png" id="8_344ge"]
+[ext_resource type="AudioStream" uid="uid://db2ijadqxbkkh" path="res://Sounds/fanfare.wav" id="8_kwxat"]
+[ext_resource type="AudioStream" uid="uid://bp7lsbycmdu17" path="res://Sounds/bad.wav" id="9_aa8k8"]
+[ext_resource type="AudioStream" uid="uid://dql4dijfjc0h6" path="res://Sounds/boom.wav" id="10_aqgau"]
 [ext_resource type="Texture2D" uid="uid://dp643tgmgqop2" path="res://Sprites/spot_ring.png" id="10_hptm8"]
+[ext_resource type="AudioStream" uid="uid://3aqto5pyj14t" path="res://Sounds/wall.wav" id="11_kwxat"]
 [ext_resource type="Script" uid="uid://ova7wngb7x7i" path="res://_Starter/Scripts/camera.gd" id="12_6iyac"]
+[ext_resource type="AudioStream" uid="uid://ddqnyv8cw3e0i" path="res://Sounds/thud.wav" id="12_aa8k8"]
 [ext_resource type="PackedScene" uid="uid://brpgseb06rh2n" path="res://_Starter/Scenes/Effects/pop.tscn" id="13_fdnlq"]
+[ext_resource type="AudioStream" uid="uid://by6goqwi3caed" path="res://Sounds/frog.wav" id="13_kqrg6"]
+[ext_resource type="AudioStream" uid="uid://csk0umd5pyt3y" path="res://Sounds/kickdrum.wav" id="14_aa8k8"]
+[ext_resource type="AudioStream" uid="uid://bsowu584o3srg" path="res://Sounds/win.wav" id="15_kqrg6"]
 [ext_resource type="FontFile" uid="uid://db8vhjshhrvdi" path="res://Misc/norwester.otf" id="15_wsu2k"]
 [ext_resource type="Texture2D" uid="uid://bsjfitod7jr6a" path="res://Sprites/stripes.png" id="16_k12tt"]
+[ext_resource type="AudioStream" uid="uid://cctdyjsxv3i7h" path="res://Sounds/score.wav" id="16_s8vy0"]
 [ext_resource type="Texture2D" uid="uid://dryefur1nhn0i" path="res://Sprites/decos.png" id="17_h1bgf"]
+[ext_resource type="AudioStream" uid="uid://d2lpkjbkx57ug" path="res://Sounds/score2.wav" id="17_jut3y"]
 [ext_resource type="Script" uid="uid://clg7ymun2dxb2" path="res://_Starter/Scripts/options_menu.gd" id="18_b3802"]
+[ext_resource type="AudioStream" uid="uid://0m4k6480ad78" path="res://Sounds/button.wav" id="18_v2nl5"]
 [ext_resource type="Texture2D" uid="uid://k5uyfm3uxpmo" path="res://_Starter/Sprites/menu-hamburger.png" id="19_fevyy"]
 [ext_resource type="Theme" uid="uid://dcgt6p5ro22q2" path="res://_Starter/Themes/theme.tres" id="19_hibaj"]
 [ext_resource type="Script" uid="uid://ycuhajgaxxh7" path="res://_Starter/Scripts/leaderboards.gd" id="20_hpc6h"]
@@ -32,6 +47,8 @@
 [ext_resource type="PackedScene" uid="uid://cb5t88f4kwnhd" path="res://_Starter/Scenes/score_row.tscn" id="27_kltya"]
 [ext_resource type="Texture2D" uid="uid://bdqjnjnqqxgsv" path="res://Sprites/logo.png" id="27_ueoa1"]
 [ext_resource type="Script" uid="uid://uxu8p38o38ip" path="res://_Starter/Scripts/mover.gd" id="29_7k868"]
+[ext_resource type="AudioStream" uid="uid://cx6hrtadv1wbd" path="res://Sounds/muisc.wav" id="33_e08e2"]
+[ext_resource type="Script" uid="uid://birgy32jdohet" path="res://_Starter/Scripts/music_effector.gd" id="46_nwwfm"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_8gbba"]
 
@@ -75,6 +92,7 @@ metadata/_custom_type_script = "uid://calgx5smnk57"
 
 [node name="SoundEffects" type="Node" parent="." unique_id=1257381533]
 script = ExtResource("3_3pmx8")
+effects = Array[AudioStream]([ExtResource("7_o1aky"), ExtResource("4_536cc"), ExtResource("5_aqgau"), ExtResource("6_8cuat"), ExtResource("9_aa8k8"), ExtResource("8_kwxat"), ExtResource("10_aqgau"), ExtResource("11_kwxat"), ExtResource("12_aa8k8"), ExtResource("13_kqrg6"), ExtResource("14_aa8k8"), ExtResource("15_kqrg6"), ExtResource("16_s8vy0"), ExtResource("17_jut3y"), ExtResource("18_v2nl5")])
 prefab = ExtResource("4_u50mg")
 
 [node name="DevRestart" type="Node" parent="." unique_id=1021196349]
@@ -250,7 +268,7 @@ cursor = NodePath("../Cursor")
 cursor_ring = NodePath("../Cursor/Spot")
 cursor_cross = NodePath("../Cursor/Cross")
 
-[node name="Main" type="Node2D" parent="." unique_id=1427521217 node_paths=PackedStringArray("kicker", "ball", "cam", "multi_label", "score_label", "goal_score_label", "round_label", "name_label", "buttons", "menu", "appearers", "floating_help", "burst", "hide_on_start", "start_stuff", "leaderboards", "rename_help")]
+[node name="Main" type="Node2D" parent="." unique_id=1427521217 node_paths=PackedStringArray("kicker", "ball", "cam", "multi_label", "score_label", "goal_score_label", "round_label", "name_label", "buttons", "menu", "appearers", "floating_help", "burst", "hide_on_start", "start_stuff", "leaderboards", "rename_help", "music")]
 position = Vector2(966, 935)
 script = ExtResource("1_21xkr")
 kicker = NodePath("../Kicker")
@@ -271,6 +289,7 @@ hide_on_start = [NodePath("../CanvasLayer/Control/Score"), NodePath("../CanvasLa
 start_stuff = [NodePath("../Logo"), NodePath("../CanvasLayer/Control/Author"), NodePath("../CanvasLayer/Control/Jam"), NodePath("../CanvasLayer/Control/Play Wrap"), NodePath("../CanvasLayer/Control/Scores Title"), NodePath("../CanvasLayer/Control/LB Wrap")]
 leaderboards = NodePath("../CanvasLayer/Control/LB Wrap/Leaderboards")
 rename_help = NodePath("../CanvasLayer/Control/Text Changer/Node2D")
+music = NodePath("../AudioStreamPlayer")
 
 [node name="Ball" type="Node2D" parent="." unique_id=5689709 node_paths=PackedStringArray("kicker", "main", "sprite")]
 position = Vector2(966, 935)
@@ -920,6 +939,12 @@ position = Vector2(-1.75, 18.25)
 points = PackedVector2Array(-85, 472, -3.25, 0.75)
 width = 54.25
 width_curve = SubResource("Curve_1w6v2")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1097064160]
+stream = ExtResource("33_e08e2")
+autoplay = true
+bus = &"Music"
+script = ExtResource("46_nwwfm")
 
 [connection signal="pressed" from="CanvasLayer/Control/Settings/Button2" to="CanvasLayer/Control/Settings" method="toggle_fullscreen"]
 [connection signal="pressed" from="CanvasLayer/Control/Play Wrap/Play Button" to="Main" method="play"]

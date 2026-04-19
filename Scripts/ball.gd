@@ -49,6 +49,9 @@ func bounce(dir: Vector2):
 				main.failed()
 			return
 		if result.goal:
+			SoundEffects.singleton.add(5, global_position, 1.3)
+			SoundEffects.singleton.add(6, global_position)
+			SoundEffects.singleton.add(11, global_position, 1.5)
 			Effects.singleton.pop("[wave][font_size=90]GOAL!", pos)
 			main.burst.global_position = global_position
 			main.burst.play()
@@ -65,6 +68,12 @@ func bounce(dir: Vector2):
 			await get_tree().create_timer(0.4).timeout
 			main.bad("DROPPED THE BALL!", pos)
 			main.failed()
+		
+		SoundEffects.singleton.add(7, global_position, 0.5)
+		SoundEffects.singleton.add(8, global_position, 0.5)
+		SoundEffects.singleton.add(9, global_position, 1)
+		SoundEffects.singleton.add(10, global_position)
+
 
 func can_continue() -> bool:
 	return bounces < 10

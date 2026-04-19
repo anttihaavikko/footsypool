@@ -51,6 +51,7 @@ func set_number(num: int):
 	number.text = str(num)
 
 func kick(left: bool):
+	SoundEffects.singleton.add(2, global_position, 2)
 	anim.play("kick_left" if left else "kick_right")
 	await anim.animation_finished
 	reset()
@@ -62,6 +63,8 @@ func kick_after(left: bool, delay: float):
 func hop():
 	anim.speed_scale = 1.5 * get_anim_speed()
 	anim.play("hop")
+	SoundEffects.singleton.add(1, global_position)
+	SoundEffects.singleton.add(0, global_position)
 	await anim.animation_finished
 	reset()
 
