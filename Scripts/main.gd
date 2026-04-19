@@ -103,6 +103,9 @@ func add_dude(player: bool, pos: Vector2):
 	if player: player_count += 1
 	else: enemy_count += 1
 	var dude := dude_prefab.instantiate() as Dude
+	dude.looker.target = ball
+	dude.looker.ignore_target = player
+	dude.looker.look_speed = randf_range(0.8, 1.2)
 	dudes.push_back(dude)
 	add_child(dude)
 	var offset = randf_range(-200, 200)

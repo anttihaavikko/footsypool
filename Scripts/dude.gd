@@ -11,6 +11,7 @@ class_name Dude extends Node2D
 @export var hairs: Array[Sprite2D]
 @export var catch_ring: Sprite2D
 @export var extra_hairs: Array[Sprite2D]
+@export var looker: LookAtMouse
 
 var score := 1
 var touched := false

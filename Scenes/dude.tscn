@@ -10,6 +10,7 @@
 [ext_resource type="FontFile" uid="uid://db8vhjshhrvdi" path="res://Misc/norwester.otf" id="7_o66bj"]
 [ext_resource type="Texture2D" uid="uid://dfvmqyle4s6ud" path="res://Sprites/num_spot.png" id="8_i4xq5"]
 [ext_resource type="Script" uid="uid://d21tebxx08yd3" path="res://_Starter/Scripts/limb_live.gd" id="8_o66bj"]
+[ext_resource type="Script" uid="uid://dce3tbn077db6" path="res://_Starter/Scripts/look_at_mouse.gd" id="8_xaxxe"]
 [ext_resource type="Texture2D" uid="uid://uv58kemqun88" path="res://Sprites/hair1.png" id="9_1e1ve"]
 [ext_resource type="Script" uid="uid://cahkyqjkmgnwc" path="res://_Starter/Scripts/visible_node.gd" id="9_i4xq5"]
 [ext_resource type="Shader" uid="uid://7gwbqnj5dg4s" path="res://_Starter/Shaders/wavy.gdshader" id="9_m3f3w"]
@@ -100,7 +101,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Body/Torso/Face:position")
+tracks/3/path = NodePath("Body/Torso/Face Mover/Face:position")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -236,7 +237,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Body/Torso/Face:position")
+tracks/3/path = NodePath("Body/Torso/Face Mover/Face:position")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -349,7 +350,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Body/Torso/Face:position")
+tracks/3/path = NodePath("Body/Torso/Face Mover/Face:position")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -485,7 +486,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Body/Torso/Face:position")
+tracks/3/path = NodePath("Body/Torso/Face Mover/Face:position")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -597,7 +598,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Body/Torso/Face:position")
+tracks/3/path = NodePath("Body/Torso/Face Mover/Face:position")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -710,7 +711,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Body/Torso/Face:position")
+tracks/3/path = NodePath("Body/Torso/Face Mover/Face:position")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -835,7 +836,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Body/Torso/Face:position")
+tracks/3/path = NodePath("Body/Torso/Face Mover/Face:position")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -972,7 +973,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Body/Torso/Face:position")
+tracks/3/path = NodePath("Body/Torso/Face Mover/Face:position")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -1047,7 +1048,7 @@ _data = {
 [sub_resource type="CircleShape2D" id="CircleShape2D_ee6w5"]
 radius = 33.01515
 
-[node name="Dude" type="Node2D" unique_id=470400149 node_paths=PackedStringArray("body", "anim", "spot", "number", "sprite", "brow", "hairs", "catch_ring", "extra_hairs")]
+[node name="Dude" type="Node2D" unique_id=470400149 node_paths=PackedStringArray("body", "anim", "spot", "number", "sprite", "brow", "hairs", "catch_ring", "extra_hairs", "looker")]
 self_modulate = Color(1, 0.49411765, 0.41960785, 1)
 script = ExtResource("1_3qfnf")
 body = NodePath("StaticBody2D")
@@ -1056,10 +1057,11 @@ spot = NodePath("Body/Torso/Spot Wrap/Spot")
 number = NodePath("Body/Torso/Spot Wrap/Number")
 enemy_colors = Array[Color]([Color(1, 0.6509804, 0.61960787, 1), Color(0.54901963, 0.36862746, 0.34509805, 1)])
 sprite = NodePath("Body/Torso")
-brow = NodePath("Body/Torso/Face/Brow")
+brow = NodePath("Body/Torso/Face Mover/Face/Brow")
 hairs = [NodePath("Body/Torso/Hair1"), NodePath("Body/Torso/Hair2"), NodePath("Body/Torso/Hair3"), NodePath("Body/Torso/Hair4"), NodePath("Body/Torso/Hair5"), NodePath("Body/Torso/Hair6"), NodePath("Body/Torso/Hair7"), NodePath("Body/Torso/Hair8"), NodePath("Body/Torso/Hair9"), NodePath("Body/Torso/Hair10")]
 catch_ring = NodePath("Ring")
 extra_hairs = [NodePath("Body/Torso/Hair8/Strand1"), NodePath("Body/Torso/Hair8/Strand2")]
+looker = NodePath("Body/Torso/Face Mover")
 
 [node name="Shadow" type="Sprite2D" parent="." unique_id=1347818289]
 self_modulate = Color(0, 0, 0, 0.23529412)
@@ -1158,11 +1160,16 @@ position = Vector2(-1.3113022e-06, -32.929302)
 scale = Vector2(0.19489817, 0.19489817)
 texture = ExtResource("5_egexo")
 
-[node name="Face" parent="Body/Torso" unique_id=1240513132 instance=ExtResource("5_ee6w5")]
-position = Vector2(-2.9120953, -44.798508)
-scale = Vector2(3.5487604, 3.5487604)
+[node name="Face Mover" type="Node2D" parent="Body/Torso" unique_id=840489183]
+position = Vector2(1.4447234, -46.25238)
+script = ExtResource("8_xaxxe")
+distance = 20
 
-[node name="Brow" type="ColorRect" parent="Body/Torso/Face" unique_id=1482851865]
+[node name="Face" parent="Body/Torso/Face Mover" unique_id=1240513132 instance=ExtResource("5_ee6w5")]
+position = Vector2(-2.9120953, -44.798508)
+scale = Vector2(3.5487607, 3.5487607)
+
+[node name="Brow" type="ColorRect" parent="Body/Torso/Face Mover/Face" unique_id=1482851865]
 visible = false
 offset_left = -15.083471
 offset_top = -7.7200527

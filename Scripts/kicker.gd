@@ -64,6 +64,7 @@ func pass_ball(include_enemies: bool):
 	current = main.get_closest(ball.global_position, include_enemies)
 	current.toggle_collision(false)
 	get_tree().create_tween().tween_property(ball, "position", current.global_position, 0.3).set_trans(Tween.TRANS_BOUNCE)
+	current.looker.ignore_target = true
 	await get_tree().create_timer(0.3 * 0.5).timeout
 	line.show()
 	current.hop()
@@ -123,6 +124,7 @@ func _input(event: InputEvent) -> void:
 			main.lower_hands()
 			var d := get_dir()
 			if current:
+				current.looker.ignore_target = false
 				current.kick(d.x < 0)
 				main.wait_and_shake(0.15)
 			await get_tree().create_timer(0.1).timeout
