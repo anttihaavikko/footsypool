@@ -25,7 +25,10 @@ func bounce(dir: Vector2):
 			main.spots.push_back(spot)
 		get_tree().create_tween().tween_property(self, "position", pos, duration).set_trans(Tween.TRANS_QUAD)
 		get_tree().create_tween().tween_property(sprite, "rotation_degrees", randf_range(0, 360), duration).set_trans(Tween.TRANS_BOUNCE)
-		await get_tree().create_timer(duration).timeout
+		await get_tree().create_timer(duration * 0.6).timeout
+		if result.catcher and not caught:
+			result.catcher.kick(global_position.x < result.catcher.global_position.x)
+		await get_tree().create_timer(duration * 0.4).timeout
 		if caught:
 			main.cam.shake(3, 0.1)
 			result.catcher.hop()
@@ -56,8 +59,6 @@ func bounce(dir: Vector2):
 			main.pop_multi(pos)
 			main.cam.shake(3, 0.1)
 			bounce(kicker.reflect(dir, result.normal))
-			if result.catcher:
-				result.catcher.kick(global_position.x < result.catcher.global_position.x)
 		else:
 			await get_tree().create_timer(0.4).timeout
 			main.bad("DROPPED THE BALL!", pos)
