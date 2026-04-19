@@ -52,6 +52,7 @@
 [ext_resource type="AudioStream" uid="uid://cx6hrtadv1wbd" path="res://Sounds/muisc.wav" id="33_e08e2"]
 [ext_resource type="Texture2D" uid="uid://cxpa2qs1tln0h" path="res://Sprites/arrow.png" id="40_54nrm"]
 [ext_resource type="Script" uid="uid://birgy32jdohet" path="res://_Starter/Scripts/music_effector.gd" id="46_nwwfm"]
+[ext_resource type="Texture2D" uid="uid://dt8twcm06re22" path="res://Sprites/arrow_right.png" id="49_55jeb"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_8gbba"]
 
@@ -295,7 +296,7 @@ appearers = [NodePath("../CanvasLayer/Control/Place Help"), NodePath("../CanvasL
 floating_help = NodePath("../Floating Help")
 burst = NodePath("../Burst")
 hide_on_start = [NodePath("../CanvasLayer/Control/Score"), NodePath("../CanvasLayer/Control/Multi"), NodePath("../CanvasLayer/Control/Text Changer"), NodePath("../CanvasLayer/Control/Round"), NodePath("../Goal Score Title"), NodePath("../Goal Score")]
-start_stuff = [NodePath("../Logo"), NodePath("../CanvasLayer/Control/Author"), NodePath("../CanvasLayer/Control/Jam"), NodePath("../CanvasLayer/Control/Play Wrap"), NodePath("../CanvasLayer/Control/Scores Title"), NodePath("../CanvasLayer/Control/LB Wrap")]
+start_stuff = [NodePath("../Logo"), NodePath("../CanvasLayer/Control/Author"), NodePath("../CanvasLayer/Control/Jam"), NodePath("../CanvasLayer/Control/Play Wrap"), NodePath("../CanvasLayer/Control/Scores Title"), NodePath("../CanvasLayer/Control/LB Wrap"), NodePath("../CanvasLayer/Control/LB Next"), NodePath("../CanvasLayer/Control/LB Prev")]
 leaderboards = NodePath("../CanvasLayer/Control/LB Wrap/Leaderboards")
 rename_help = NodePath("../CanvasLayer/Control/Text Changer/Node2D")
 music = NodePath("../Music")
@@ -689,14 +690,15 @@ anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
 offset_left = -6.0
-offset_top = -127.0
+offset_top = -120.0
 offset_right = -5.0
-offset_bottom = 28.0
+offset_bottom = 35.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(963, 86)
 pivot_offset_ratio = Vector2(0.5, 0.5)
 theme = ExtResource("19_hibaj")
+theme_override_constants/outline_size = 24
 theme_override_fonts/normal_font = ExtResource("15_wsu2k")
 theme_override_font_sizes/normal_font_size = 44
 bbcode_enabled = true
@@ -829,6 +831,80 @@ text = "Quit"
 script = ExtResource("23_cbgmd")
 metadata/_custom_type_script = "uid://dtybvy8y50rsc"
 
+[node name="LB Next" type="Control" parent="CanvasLayer/Control" unique_id=1950914835]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 143.0
+offset_top = -67.0
+offset_right = 189.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+script = ExtResource("22_gt3je")
+appear_after = 0.7
+
+[node name="Button" type="Button" parent="CanvasLayer/Control/LB Next" unique_id=1455986517]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_right = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("19_hibaj")
+theme_override_constants/icon_max_width = 20
+theme_override_fonts/font = ExtResource("15_wsu2k")
+theme_override_font_sizes/font_size = 40
+icon = ExtResource("49_55jeb")
+icon_alignment = 1
+script = ExtResource("23_cbgmd")
+resize_border = true
+border_width = 6
+metadata/_custom_type_script = "uid://dtybvy8y50rsc"
+
+[node name="LB Prev" type="Control" parent="CanvasLayer/Control" unique_id=540855733]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -204.0
+offset_top = -68.0
+offset_right = -158.0
+offset_bottom = -21.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+script = ExtResource("22_gt3je")
+appear_after = 0.7
+
+[node name="Button" type="Button" parent="CanvasLayer/Control/LB Prev" unique_id=1913876918]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_right = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("19_hibaj")
+theme_override_constants/icon_max_width = 20
+theme_override_fonts/font = ExtResource("15_wsu2k")
+theme_override_font_sizes/font_size = 40
+icon = ExtResource("40_54nrm")
+icon_alignment = 1
+script = ExtResource("23_cbgmd")
+resize_border = true
+border_width = 6
+metadata/_custom_type_script = "uid://dtybvy8y50rsc"
+
 [node name="Blinders" parent="." unique_id=843717358 instance=ExtResource("22_ee4r6")]
 
 [node name="Floating Help" type="RichTextLabel" parent="." unique_id=757876619]
@@ -958,3 +1034,5 @@ width_curve = SubResource("Curve_1w6v2")
 [connection signal="pressed" from="CanvasLayer/Control/Play Wrap/Play Button" to="Main" method="play"]
 [connection signal="pressed" from="CanvasLayer/Control/Again Wrap/Again" to="CanvasLayer/Control/Settings" method="restart"]
 [connection signal="pressed" from="CanvasLayer/Control/Quit Wrap/Quit" to="Blinders" method="quit"]
+[connection signal="pressed" from="CanvasLayer/Control/LB Next/Button" to="CanvasLayer/Control/LB Wrap/Leaderboards" method="next_page"]
+[connection signal="pressed" from="CanvasLayer/Control/LB Prev/Button" to="CanvasLayer/Control/LB Wrap/Leaderboards" method="prev_page"]

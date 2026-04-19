@@ -11,6 +11,7 @@ var send_req: HTTPRequest
 var rows: Array[ScoreRow] = []
 var player: PlayerData
 var saver := Saver.new("player-data.json")
+var current_page := 0
 
 func _ready() -> void:
 	player = saver.load(func(): return PlayerData.new()) as PlayerData
@@ -27,6 +28,15 @@ func _ready() -> void:
 		rows.push_back(row)
 		add_child(row)
 	load_scores(0)
+
+func next_page():
+	current_page += 1
+	load_scores(current_page)
+	
+func prev_page():
+	if current_page > 0:
+		current_page -= 1
+		load_scores(current_page)
 
 func change_name(to: String):
 	player.name = to
