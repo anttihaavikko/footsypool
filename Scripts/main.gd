@@ -52,7 +52,10 @@ func text_changed(content: String):
 	name_label.caret_column = len(name_label.text)
 	
 func input_focused():
-	name_label.clear()
+	# name_label.clear()
+	await get_tree().create_timer(0.1).timeout
+	name_label.select_all()
+	name_label.caret_column = len(name_label.text)
 	rename_help.hide()
 	
 func change_name():
@@ -156,7 +159,7 @@ func add_score(amount: int, pos: Vector2):
 	goal_score_label.text = Utils.as_score(score)
 
 func bad(text: String, pos: Vector2):
-	Effects.singleton.pop("[wave][font_size=40][color=#FFA69E]%s" % [text], pos)
+	Effects.singleton.pop("[wave][font_size=40][color=#FFA69E]%s" % [text], pos + Vector2.UP * 60)
 
 func raise_hands():
 	for d in dudes:

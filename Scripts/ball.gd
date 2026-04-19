@@ -9,6 +9,11 @@ var bounces := 0
 func kick(dir: Vector2):
 	bounces = 0
 	bounce(dir)
+	
+func bad_sound(pos: Vector2):
+	SoundEffects.singleton.add(15, pos)
+	await get_tree().create_timer(0.2).timeout
+	SoundEffects.singleton.add(16, pos)
 
 func bounce(dir: Vector2):
 	bounces += 1
@@ -35,6 +40,7 @@ func bounce(dir: Vector2):
 			if result.catcher.player:
 				if result.catcher.touched:
 					main.bad("DOUBLE TOUCH!", pos)
+					bad_sound(pos)
 					main.reset_multi()
 					main.halve_score()
 				else:
@@ -47,6 +53,7 @@ func bounce(dir: Vector2):
 				main.bad("LOST THE BALL!", pos)
 				main.reset_multi()
 				main.failed()
+				bad_sound(pos)
 			return
 		if result.goal:
 			SoundEffects.singleton.add(5, global_position, 1.3)
@@ -67,7 +74,9 @@ func bounce(dir: Vector2):
 		else:
 			await get_tree().create_timer(0.4).timeout
 			main.bad("DROPPED THE BALL!", pos)
+			bad_sound(pos)
 			main.failed()
+			return
 		
 		SoundEffects.singleton.add(7, global_position, 0.5)
 		SoundEffects.singleton.add(8, global_position, 0.5)

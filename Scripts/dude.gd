@@ -52,6 +52,7 @@ func set_number(num: int):
 
 func kick(left: bool):
 	SoundEffects.singleton.add(2, global_position, 2)
+	SoundEffects.singleton.add(10, global_position)
 	anim.play("kick_left" if left else "kick_right")
 	await anim.animation_finished
 	reset()
