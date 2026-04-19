@@ -52,11 +52,14 @@ func set_number(num: int):
 
 func step():
 	await get_tree().create_timer(0.25).timeout
+	if not SoundEffects.singleton: return
+	if randf() < 0.5: Effects.singleton.add(3, global_position)
 	SoundEffects.singleton.add(18, global_position, randf_range(0.25, 0.5))
 
 func kick(left: bool):
 	SoundEffects.singleton.add(2, global_position, 2)
 	SoundEffects.singleton.add(10, global_position)
+	Effects.singleton.add(2, global_position)
 	anim.play("kick_left" if left else "kick_right")
 	await anim.animation_finished
 	reset()

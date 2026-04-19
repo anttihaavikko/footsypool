@@ -8,9 +8,11 @@
 [ext_resource type="Texture2D" uid="uid://cijvrkcbnjaal" path="res://_Starter/Sprites/circle.png" id="2_bo1nx"]
 [ext_resource type="Script" path="res://_Starter/Scripts/sound_effects.gd" id="3_3pmx8"]
 [ext_resource type="Script" uid="uid://bnlyvi44xpv4y" path="res://Scripts/ball.gd" id="3_jjvhh"]
+[ext_resource type="PackedScene" uid="uid://t87k0o8gt2t7" path="res://_Starter/Scenes/Effects/pulse.tscn" id="3_ptfg5"]
 [ext_resource type="Texture2D" uid="uid://dg0vam738aq31" path="res://Sprites/dashed.svg" id="3_ynf5e"]
 [ext_resource type="AudioStream" uid="uid://bk0jwfmb6xxeb" path="res://Sounds/jump.wav" id="4_536cc"]
 [ext_resource type="PackedScene" uid="uid://p0a0dayjvrf" path="res://_Starter/Scenes/sound.tscn" id="4_u50mg"]
+[ext_resource type="PackedScene" uid="uid://ctjq4xva13ep1" path="res://Scenes/ground_bits.tscn" id="5_1semv"]
 [ext_resource type="AudioStream" uid="uid://ty16g1h42hvc" path="res://Sounds/kick.wav" id="5_aqgau"]
 [ext_resource type="Texture2D" uid="uid://nb5gcduaaq4o" path="res://Sprites/cross.png" id="5_d1ilt"]
 [ext_resource type="AudioStream" uid="uid://di6gcv45ibek5" path="res://Sounds/bling.wav" id="6_8cuat"]
@@ -55,6 +57,7 @@
 [ext_resource type="Texture2D" uid="uid://cxpa2qs1tln0h" path="res://Sprites/arrow.png" id="40_54nrm"]
 [ext_resource type="Script" uid="uid://birgy32jdohet" path="res://_Starter/Scripts/music_effector.gd" id="46_nwwfm"]
 [ext_resource type="Texture2D" uid="uid://dt8twcm06re22" path="res://Sprites/arrow_right.png" id="49_55jeb"]
+[ext_resource type="PackedScene" uid="uid://cab3m3fmik16o" path="res://Scenes/bits.tscn" id="57_2daye"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_8gbba"]
 
@@ -100,7 +103,7 @@ point_count = 3
 
 [node name="Effects" type="Node" parent="." unique_id=1633762614]
 script = ExtResource("1_fdnlq")
-effects = Array[PackedScene]([ExtResource("13_fdnlq")])
+effects = Array[PackedScene]([ExtResource("13_fdnlq"), ExtResource("3_ptfg5"), ExtResource("57_2daye"), ExtResource("5_1semv")])
 metadata/_custom_type_script = "uid://calgx5smnk57"
 
 [node name="SoundEffects" type="Node" parent="." unique_id=1257381533]
