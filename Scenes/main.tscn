@@ -249,6 +249,7 @@ offset_bottom = 1516.0
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=661814448]
 position = Vector2(961, 539)
+ignore_rotation = false
 script = ExtResource("12_6iyac")
 
 [node name="Field Area" type="Area2D" parent="." unique_id=1109767572]
