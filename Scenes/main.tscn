@@ -40,6 +40,7 @@
 [ext_resource type="Theme" uid="uid://dcgt6p5ro22q2" path="res://_Starter/Themes/theme.tres" id="19_hibaj"]
 [ext_resource type="Script" uid="uid://ycuhajgaxxh7" path="res://_Starter/Scripts/leaderboards.gd" id="20_hpc6h"]
 [ext_resource type="AudioStream" uid="uid://b5ugnv3sxnyb8" path="res://Sounds/boo.wav" id="20_xdkp6"]
+[ext_resource type="AudioStream" uid="uid://d4bywsyns3bi3" path="res://Sounds/riff.wav" id="21_gsvbx"]
 [ext_resource type="Texture2D" uid="uid://cnwp67b5haw7c" path="res://_Starter/Sprites/fullscreen.png" id="21_pdsj5"]
 [ext_resource type="PackedScene" uid="uid://b8agfuem7q6wk" path="res://_Starter/Scenes/blinders.tscn" id="22_ee4r6"]
 [ext_resource type="Script" uid="uid://dkwkobpcq5j4v" path="res://_Starter/Scripts/appearer.gd" id="22_gt3je"]
@@ -96,7 +97,7 @@ metadata/_custom_type_script = "uid://calgx5smnk57"
 
 [node name="SoundEffects" type="Node" parent="." unique_id=1257381533]
 script = ExtResource("3_3pmx8")
-effects = Array[AudioStream]([ExtResource("7_o1aky"), ExtResource("4_536cc"), ExtResource("5_aqgau"), ExtResource("6_8cuat"), ExtResource("9_aa8k8"), ExtResource("8_kwxat"), ExtResource("10_aqgau"), ExtResource("11_kwxat"), ExtResource("12_aa8k8"), ExtResource("13_kqrg6"), ExtResource("14_aa8k8"), ExtResource("15_kqrg6"), ExtResource("16_s8vy0"), ExtResource("17_jut3y"), ExtResource("18_v2nl5"), ExtResource("19_dmskm"), ExtResource("20_xdkp6")])
+effects = Array[AudioStream]([ExtResource("7_o1aky"), ExtResource("4_536cc"), ExtResource("5_aqgau"), ExtResource("6_8cuat"), ExtResource("9_aa8k8"), ExtResource("8_kwxat"), ExtResource("10_aqgau"), ExtResource("11_kwxat"), ExtResource("12_aa8k8"), ExtResource("13_kqrg6"), ExtResource("14_aa8k8"), ExtResource("15_kqrg6"), ExtResource("16_s8vy0"), ExtResource("17_jut3y"), ExtResource("18_v2nl5"), ExtResource("19_dmskm"), ExtResource("20_xdkp6"), ExtResource("21_gsvbx")])
 prefab = ExtResource("4_u50mg")
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=1097064160]

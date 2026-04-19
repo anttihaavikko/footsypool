@@ -111,6 +111,8 @@ func get_closest(pos: Vector2, include_enemies: bool) -> Dude:
 func show_help(first: String, second: String):
 	appearers[0].show_with_text(Utils.as_wavy(mark(first)))
 	appearers[1].show_with_text(Utils.as_wavy(mark(second)), 0.2)
+	pitch_music(1.1)
+	SoundEffects.singleton.add(17, global_position, 0.8)
 	
 func mark(text: String):
 	return Utils.colorize(text, "#FFA69E")
