@@ -37,11 +37,11 @@ func _ready() -> void:
 	kicker.line.hide()
 	add_dude(true, get_start_pos())
 	await dudes.back().moved
-	kicker.line.show()
-	kicker.placing = true
 	
 func play():
 	cam.shake(5, 0.15)
+	kicker.line.show()
+	kicker.placing = true
 	for ss in start_stuff:
 		ss.disappear()
 	started = true

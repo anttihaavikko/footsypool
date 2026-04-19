@@ -266,7 +266,7 @@ appearers = [NodePath("../CanvasLayer/Control/Place Help"), NodePath("../CanvasL
 floating_help = NodePath("../Floating Help")
 burst = NodePath("../Burst")
 hide_on_start = [NodePath("../CanvasLayer/Control/Score"), NodePath("../CanvasLayer/Control/Multi"), NodePath("../CanvasLayer/Control/Name"), NodePath("../CanvasLayer/Control/Round"), NodePath("../Goal Score Title"), NodePath("../Goal Score")]
-start_stuff = [NodePath("../Logo"), NodePath("../CanvasLayer/Control/Author"), NodePath("../CanvasLayer/Control/Jam"), NodePath("../CanvasLayer/Control/Play Wrap")]
+start_stuff = [NodePath("../Logo"), NodePath("../CanvasLayer/Control/Author"), NodePath("../CanvasLayer/Control/Jam"), NodePath("../CanvasLayer/Control/Play Wrap"), NodePath("../CanvasLayer/Control/Scores Title"), NodePath("../CanvasLayer/Control/LB Wrap")]
 
 [node name="Ball" type="Node2D" parent="." unique_id=5689709 node_paths=PackedStringArray("kicker", "main", "sprite")]
 position = Vector2(966, 935)
@@ -610,16 +610,16 @@ script = ExtResource("22_gt3je")
 appear_after = 0.5
 center_pivot = true
 
-[node name="Leaderboards2" type="RichTextLabel" parent="CanvasLayer/Control" unique_id=619148881]
+[node name="Scores Title" type="RichTextLabel" parent="CanvasLayer/Control" unique_id=619148881]
 layout_mode = 1
 anchors_preset = 14
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
 offset_left = -6.0
-offset_top = -117.0
+offset_top = -127.0
 offset_right = -5.0
-offset_bottom = 38.0
+offset_bottom = 28.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(963, 86)
@@ -635,17 +635,29 @@ script = ExtResource("22_gt3je")
 appear_after = 0.5
 center_pivot = true
 
-[node name="Leaderboards" type="VBoxContainer" parent="CanvasLayer/Control" unique_id=513684521]
+[node name="LB Wrap" type="Control" parent="CanvasLayer/Control" unique_id=1752511855]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -449.0
-offset_top = -19.0
-offset_right = 470.0
-offset_bottom = 400.0
+offset_left = -448.0
+offset_top = -33.0
+offset_right = 480.0
+offset_bottom = 394.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.9)
+script = ExtResource("22_gt3je")
+appear_after = 0.7
+duration = 0.2
+
+[node name="Leaderboards" type="VBoxContainer" parent="CanvasLayer/Control/LB Wrap" unique_id=513684521]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("19_hibaj")
