@@ -13,6 +13,7 @@ class_name Main extends Node2D
 @export var menu: OptionsMenu
 @export var appearers: Array[Appearer]
 @export var floating_help: RichTextLabel
+@export var burst: Burst
 
 var dudes: Array[Dude] = []
 var spots: Array[Vector2] = []

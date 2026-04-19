@@ -50,7 +50,9 @@ func bounce(dir: Vector2):
 			return
 		if result.goal:
 			Effects.singleton.pop("[wave][font_size=90]GOAL!", pos)
-			main.cam.shake(20, 0.2)
+			main.burst.global_position = global_position
+			main.burst.play()
+			main.cam.shake(20, 0.4)
 			main.next_level()
 			await get_tree().create_timer(0.3).timeout
 			kicker.current.hop()

@@ -26,6 +26,7 @@
 [ext_resource type="PackedScene" uid="uid://b8agfuem7q6wk" path="res://_Starter/Scenes/blinders.tscn" id="22_ee4r6"]
 [ext_resource type="Script" uid="uid://dkwkobpcq5j4v" path="res://_Starter/Scripts/appearer.gd" id="22_gt3je"]
 [ext_resource type="Script" uid="uid://dtybvy8y50rsc" path="res://_Starter/Scripts/button_hover.gd" id="23_cbgmd"]
+[ext_resource type="Script" uid="uid://3g8mgivqrdc4" path="res://_Starter/Scripts/burst.gd" id="27_1w6v2"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_8gbba"]
 
@@ -40,6 +41,14 @@ normal = Vector2(-1, 0)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kry3j"]
 size = Vector2(393, 89)
+
+[sub_resource type="Curve" id="Curve_cbgmd"]
+_data = [Vector2(0, 1), 0.0, 5.789383, 0, 0, Vector2(0.5074626, 1), -0.014918027, -0.014918027, 0, 0, Vector2(1, 0), -6.789363, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Curve" id="Curve_1w6v2"]
+_data = [Vector2(0.00995025, 0.044359922), 0.0, 5.789383, 0, 0, Vector2(0.5074626, 1), -0.014918027, -0.014918027, 0, 0, Vector2(1, 0.27228558), -6.789363, 0.0, 0, 0]
+point_count = 3
 
 [node name="Main" type="Node2D" unique_id=356622457]
 
@@ -225,7 +234,7 @@ cursor = NodePath("../Cursor")
 cursor_ring = NodePath("../Cursor/Spot")
 cursor_cross = NodePath("../Cursor/Cross")
 
-[node name="Main" type="Node2D" parent="." unique_id=1427521217 node_paths=PackedStringArray("kicker", "ball", "cam", "multi_label", "score_label", "goal_score_label", "round_label", "name_label", "buttons", "menu", "appearers", "floating_help")]
+[node name="Main" type="Node2D" parent="." unique_id=1427521217 node_paths=PackedStringArray("kicker", "ball", "cam", "multi_label", "score_label", "goal_score_label", "round_label", "name_label", "buttons", "menu", "appearers", "floating_help", "burst")]
 position = Vector2(966, 935)
 script = ExtResource("1_21xkr")
 kicker = NodePath("../Kicker")
@@ -241,6 +250,7 @@ buttons = [NodePath("../CanvasLayer/Control/Settings/Button"), NodePath("../Canv
 menu = NodePath("../CanvasLayer/Control/Settings")
 appearers = [NodePath("../CanvasLayer/Control/Place Help"), NodePath("../CanvasLayer/Control/Place Help Sub"), NodePath("../CanvasLayer/Control/Game Over")]
 floating_help = NodePath("../Floating Help")
+burst = NodePath("../Burst")
 
 [node name="Ball" type="Node2D" parent="." unique_id=5689709 node_paths=PackedStringArray("kicker", "main", "sprite")]
 position = Vector2(966, 935)
@@ -551,5 +561,60 @@ scroll_active = false
 autowrap_mode = 0
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Burst" type="Node2D" parent="." unique_id=276203213 node_paths=PackedStringArray("lines")]
+z_index = 1000
+position = Vector2(960, 174)
+script = ExtResource("27_1w6v2")
+lines = [NodePath("Line2D"), NodePath("Line2D2"), NodePath("Line2D3"), NodePath("Line2D4"), NodePath("Line2D5"), NodePath("Line2D6"), NodePath("Line2D7")]
+
+[node name="Line2D" type="Line2D" parent="Burst" unique_id=1002738831]
+visible = false
+position = Vector2(-1.75, 18.25)
+points = PackedVector2Array(115, 1024, 2, -3)
+width = 97.42
+width_curve = SubResource("Curve_cbgmd")
+
+[node name="Line2D2" type="Line2D" parent="Burst" unique_id=18773785]
+visible = false
+position = Vector2(-1.75, 18.25)
+points = PackedVector2Array(-14, 998, 2, -3)
+width = 78.47
+width_curve = SubResource("Curve_cbgmd")
+
+[node name="Line2D3" type="Line2D" parent="Burst" unique_id=186999797]
+visible = false
+position = Vector2(-1.75, 18.25)
+points = PackedVector2Array(-108, 961, 15, -21)
+width = 53.13
+width_curve = SubResource("Curve_cbgmd")
+
+[node name="Line2D4" type="Line2D" parent="Burst" unique_id=396066272]
+visible = false
+position = Vector2(11.25, 15.25)
+points = PackedVector2Array(244, 959, -9.25, 3.75)
+width = 43.6
+width_curve = SubResource("Curve_cbgmd")
+
+[node name="Line2D5" type="Line2D" parent="Burst" unique_id=1418955447]
+visible = false
+position = Vector2(-1.75, 18.25)
+points = PackedVector2Array(240, 635, 0.75, -3.25)
+width = 90.8
+width_curve = SubResource("Curve_1w6v2")
+
+[node name="Line2D6" type="Line2D" parent="Burst" unique_id=2037565754]
+visible = false
+position = Vector2(-2, 18)
+points = PackedVector2Array(-142, 564, 3, 1)
+width = 54.25
+width_curve = SubResource("Curve_1w6v2")
+
+[node name="Line2D7" type="Line2D" parent="Burst" unique_id=923014577]
+visible = false
+position = Vector2(-1.75, 18.25)
+points = PackedVector2Array(-85, 472, -3.25, 0.75)
+width = 54.25
+width_curve = SubResource("Curve_1w6v2")
 
 [connection signal="pressed" from="CanvasLayer/Control/Settings/Button2" to="CanvasLayer/Control/Settings" method="toggle_fullscreen"]
