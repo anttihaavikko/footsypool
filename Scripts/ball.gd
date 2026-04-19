@@ -60,6 +60,7 @@ func bounce(dir: Vector2):
 			SoundEffects.singleton.add(6, global_position)
 			SoundEffects.singleton.add(11, global_position, 1.5)
 			Effects.singleton.pop("[wave][font_size=90]GOAL!", pos)
+			main.pitch_music(1.3)
 			main.burst.global_position = global_position
 			main.burst.play()
 			main.cam.shake(20, 0.4)

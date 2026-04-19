@@ -50,6 +50,7 @@
 [ext_resource type="Texture2D" uid="uid://bdqjnjnqqxgsv" path="res://Sprites/logo.png" id="27_ueoa1"]
 [ext_resource type="Script" uid="uid://uxu8p38o38ip" path="res://_Starter/Scripts/mover.gd" id="29_7k868"]
 [ext_resource type="AudioStream" uid="uid://cx6hrtadv1wbd" path="res://Sounds/muisc.wav" id="33_e08e2"]
+[ext_resource type="Texture2D" uid="uid://cxpa2qs1tln0h" path="res://Sprites/arrow.png" id="40_54nrm"]
 [ext_resource type="Script" uid="uid://birgy32jdohet" path="res://_Starter/Scripts/music_effector.gd" id="46_nwwfm"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_8gbba"]
@@ -431,9 +432,14 @@ grow_vertical = 2
 theme_override_constants/outline_size = 16
 theme_override_fonts/normal_font = ExtResource("15_wsu2k")
 theme_override_font_sizes/normal_font_size = 30
-text = "◀  Click to change"
+text = "      Click to change"
 fit_content = true
 autowrap_mode = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Control/Text Changer/Node2D" unique_id=457985739]
+position = Vector2(22, -3)
+scale = Vector2(0.13888904, 0.13888904)
+texture = ExtResource("40_54nrm")
 
 [node name="Round" type="RichTextLabel" parent="CanvasLayer/Control" unique_id=918857629]
 layout_mode = 0

@@ -174,6 +174,11 @@ func reset_multi():
 	multi = 1
 	multi_label.text = "x1 "
 
+func pitch_music(target: float, duration: float = 0.75):
+	get_tree().create_tween().tween_property(music, "pitch_scale", target, duration).set_trans(Tween.TRANS_QUAD)
+	await get_tree().create_timer(duration).timeout
+	get_tree().create_tween().tween_property(music, "pitch_scale", 1, duration).set_trans(Tween.TRANS_QUAD)
+
 func failed():
 	if has_failed:
 		leaderboards.submit(total_score, level)
@@ -187,6 +192,7 @@ func failed():
 		appearers[4].appear(0.4)
 	else:
 		await get_tree().create_timer(0.75).timeout
+		pitch_music(0.5, 0.4)
 		SoundEffects.singleton.add(4, global_position, 3)
 		# MusicEffector.singleton.pitch(0.8, 0.75, true)
 		has_failed = true
